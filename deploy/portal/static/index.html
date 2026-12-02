@@ -1,0 +1,3476 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-style="swiss-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitVault · 代码珍藏与云端双向同步工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       6 Curated Switchable Visual Style Systems (Colors + Geometry + Elevation + Fonts)
+       ========================================================================== */
+
+    /* 1. 瑞士极简白 · Swiss Minimal Light (Default) */
+    :root,
+    [data-style="swiss-light"] {
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-heading: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, Monaco, monospace;
+
+      --bg-canvas: #f8fafc;
+      --bg-canvas-pattern: none;
+      --bg-sidebar: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --bg-input: #ffffff;
+      --bg-code: #0f172a;
+      --text-code: #e2e8f0;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --border-width: 1px;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      --brand: #2563eb;
+      --brand-hover: #1d4ed8;
+      --brand-fg: #ffffff;
+      --brand-soft: #eff6ff;
+      --brand-soft-text: #1d4ed8;
+
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-text: #047857;
+
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-text: #b45309;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-text: #b91c1c;
+
+      --purple-soft: #f5f3ff;
+      --purple-text: #6d28d9;
+
+      --surface-blur: none;
+      --scrim: rgba(15, 23, 42, 0.42);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-card-hover: 0 8px 22px rgba(15, 23, 42, 0.08);
+      --shadow-pop: 0 14px 34px rgba(15, 23, 42, 0.14);
+      --ring: rgba(37, 99, 235, 0.25);
+    }
+
+    /* 2. 曜石极客黑 · Obsidian OLED Dark */
+    [data-style="obsidian-dark"] {
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-heading: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, Monaco, monospace;
+
+      --bg-canvas: #090b10;
+      --bg-canvas-pattern: radial-gradient(circle at 80% 0%, rgba(59, 130, 246, 0.08), transparent 42%);
+      --bg-sidebar: #0d1017;
+      --bg-surface: #131722;
+      --bg-surface-hover: #181e2c;
+      --bg-subtle: #1b2232;
+      --bg-input: #0e121b;
+      --bg-code: #06080d;
+      --text-code: #a7f3d0;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-width: 1px;
+      --border-subtle: #22293a;
+      --border-strong: #35405a;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      --brand: #3b82f6;
+      --brand-hover: #60a5fa;
+      --brand-fg: #ffffff;
+      --brand-soft: rgba(59, 130, 246, 0.15);
+      --brand-soft-text: #93c5fd;
+
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-text: #6ee7b7;
+
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --warning-text: #fcd34d;
+
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --danger-text: #fca5a5;
+
+      --purple-soft: rgba(139, 92, 246, 0.18);
+      --purple-text: #c4b5fd;
+
+      --surface-blur: none;
+      --scrim: rgba(2, 6, 23, 0.72);
+      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
+      --shadow-pop: 0 18px 42px rgba(0, 0, 0, 0.65);
+      --ring: rgba(59, 130, 246, 0.38);
+    }
+
+    /* 3. 极光毛玻璃 · Aurora Glassmorphism */
+    [data-style="aurora-glass"] {
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-heading: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, Monaco, monospace;
+
+      --bg-canvas: #eef2ff;
+      --bg-canvas-pattern:
+        radial-gradient(at 12% 10%, rgba(99, 102, 241, 0.20) 0px, transparent 48%),
+        radial-gradient(at 88% 14%, rgba(14, 165, 233, 0.20) 0px, transparent 45%),
+        radial-gradient(at 52% 90%, rgba(16, 185, 129, 0.16) 0px, transparent 50%);
+      --bg-sidebar: rgba(255, 255, 255, 0.62);
+      --bg-surface: rgba(255, 255, 255, 0.76);
+      --bg-surface-hover: rgba(255, 255, 255, 0.92);
+      --bg-subtle: rgba(241, 245, 249, 0.78);
+      --bg-input: rgba(255, 255, 255, 0.88);
+      --bg-code: #1e1b4b;
+      --text-code: #e0e7ff;
+
+      --text-primary: #1e1b4b;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --border-width: 1px;
+      --border-subtle: rgba(255, 255, 255, 0.75);
+      --border-strong: rgba(99, 102, 241, 0.35);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --brand: #4f46e5;
+      --brand-hover: #4338ca;
+      --brand-fg: #ffffff;
+      --brand-soft: rgba(79, 70, 229, 0.12);
+      --brand-soft-text: #4338ca;
+
+      --success: #0d9488;
+      --success-soft: rgba(13, 148, 136, 0.12);
+      --success-text: #0f766e;
+
+      --warning: #d97706;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --warning-text: #b45309;
+
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.12);
+      --danger-text: #be123c;
+
+      --purple-soft: rgba(147, 51, 234, 0.12);
+      --purple-text: #7e22ce;
+
+      --surface-blur: blur(16px);
+      --scrim: rgba(30, 27, 75, 0.35);
+      --shadow-card: 0 4px 20px rgba(79, 70, 229, 0.07);
+      --shadow-card-hover: 0 12px 32px rgba(79, 70, 229, 0.14);
+      --shadow-pop: 0 20px 48px rgba(30, 27, 75, 0.18);
+      --ring: rgba(79, 70, 229, 0.28);
+    }
+
+    /* 4. 纸感人文暖调 · Warm Editorial Paper */
+    [data-style="editorial-warm"] {
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      --font-heading: "Noto Serif SC", Georgia, "Songti SC", serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+
+      --bg-canvas: #faf7f2;
+      --bg-canvas-pattern: none;
+      --bg-sidebar: #f2ede4;
+      --bg-surface: #fffdf9;
+      --bg-surface-hover: #ffffff;
+      --bg-subtle: #f3eee6;
+      --bg-input: #fffdf9;
+      --bg-code: #292524;
+      --text-code: #fde68a;
+
+      --text-primary: #1c1917;
+      --text-secondary: #44403c;
+      --text-muted: #78716c;
+
+      --border-width: 1px;
+      --border-subtle: #e7e0d6;
+      --border-strong: #d6ccc0;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+
+      --brand: #b45309;
+      --brand-hover: #92400e;
+      --brand-fg: #ffffff;
+      --brand-soft: #fef3c7;
+      --brand-soft-text: #92400e;
+
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --success-text: #166534;
+
+      --warning: #a16207;
+      --warning-soft: #fef9c3;
+      --warning-text: #854d0e;
+
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --danger-text: #991b1b;
+
+      --purple-soft: #f3e8ff;
+      --purple-text: #6b21a8;
+
+      --surface-blur: none;
+      --scrim: rgba(28, 25, 23, 0.45);
+      --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.05);
+      --shadow-card-hover: 0 6px 18px rgba(28, 25, 23, 0.09);
+      --shadow-pop: 0 16px 36px rgba(28, 25, 23, 0.16);
+      --ring: rgba(180, 83, 9, 0.25);
+    }
+
+    /* 5. 新粗野几何 · Neo-Brutalist Bauhaus */
+    [data-style="brutalist-bauhaus"] {
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      --font-heading: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+
+      --bg-canvas: #fefce8;
+      --bg-canvas-pattern: radial-gradient(#d4d4d8 1px, transparent 1px);
+      --bg-sidebar: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #fffbeb;
+      --bg-subtle: #f4f4f5;
+      --bg-input: #ffffff;
+      --bg-code: #18181b;
+      --text-code: #fde047;
+
+      --text-primary: #09090b;
+      --text-secondary: #27272a;
+      --text-muted: #52525b;
+
+      --border-width: 2px;
+      --border-subtle: #18181b;
+      --border-strong: #09090b;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+
+      --brand: #1d4ed8;
+      --brand-hover: #1e40af;
+      --brand-fg: #ffffff;
+      --brand-soft: #dbeafe;
+      --brand-soft-text: #1e3a8a;
+
+      --success: #15803d;
+      --success-soft: #bbf7d0;
+      --success-text: #14532d;
+
+      --warning: #ca8a04;
+      --warning-soft: #fef08a;
+      --warning-text: #713f12;
+
+      --danger: #dc2626;
+      --danger-soft: #fecaca;
+      --danger-text: #7f1d1d;
+
+      --purple-soft: #e9d5ff;
+      --purple-text: #581c87;
+
+      --surface-blur: none;
+      --scrim: rgba(9, 9, 11, 0.55);
+      --shadow-card: 3px 3px 0px #18181b;
+      --shadow-card-hover: 5px 5px 0px #18181b;
+      --shadow-pop: 6px 6px 0px #18181b;
+      --ring: rgba(29, 78, 216, 0.35);
+    }
+    [data-style="brutalist-bauhaus"] body {
+      background-size: 20px 20px;
+    }
+
+    /* 6. 赛博终端绿 · Matrix Terminal HUD */
+    [data-style="matrix-terminal"] {
+      --font-sans: "JetBrains Mono", "PingFang SC", "Microsoft YaHei", monospace;
+      --font-heading: "JetBrains Mono", "PingFang SC", "Microsoft YaHei", monospace;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+
+      --bg-canvas: #040806;
+      --bg-canvas-pattern: linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+      --bg-sidebar: #070d0a;
+      --bg-surface: #0a130e;
+      --bg-surface-hover: #0f1d15;
+      --bg-subtle: #112219;
+      --bg-input: #060b08;
+      --bg-code: #020503;
+      --text-code: #34d399;
+
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+
+      --border-width: 1px;
+      --border-subtle: rgba(16, 185, 129, 0.28);
+      --border-strong: rgba(52, 211, 153, 0.65);
+
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 4px;
+
+      --brand: #10b981;
+      --brand-hover: #34d399;
+      --brand-fg: #022c22;
+      --brand-soft: rgba(16, 185, 129, 0.16);
+      --brand-soft-text: #34d399;
+
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.2);
+      --success-text: #6ee7b7;
+
+      --warning: #eab308;
+      --warning-soft: rgba(234, 179, 8, 0.16);
+      --warning-text: #fde047;
+
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --danger-text: #fca5a5;
+
+      --purple-soft: rgba(6, 182, 212, 0.18);
+      --purple-text: #67e8f9;
+
+      --surface-blur: none;
+      --scrim: rgba(2, 8, 5, 0.8);
+      --shadow-card: 0 0 12px rgba(16, 185, 129, 0.06);
+      --shadow-card-hover: 0 0 20px rgba(16, 185, 129, 0.18);
+      --shadow-pop: 0 0 32px rgba(16, 185, 129, 0.25);
+      --ring: rgba(16, 185, 129, 0.45);
+    }
+    [data-style="matrix-terminal"] body {
+      background-size: 28px 28px;
+    }
+
+    /* ==========================================================================
+       Base Reset & Global Primitives
+       ========================================================================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-canvas-pattern);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    h1, h2, h3 { font-family: var(--font-heading); }
+    code, pre, .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; touch-action: manipulation; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .icon { width: 16px; height: 16px; flex-shrink: 0; stroke-width: 1.85; }
+    .icon-sm { width: 14px; height: 14px; flex-shrink: 0; stroke-width: 1.85; }
+    .icon-lg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.85; }
+
+    /* ==========================================================================
+       App Shell Layout
+       ========================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-height: 100dvh;
+    }
+
+    .sidebar {
+      background: var(--bg-sidebar);
+      backdrop-filter: var(--surface-blur);
+      border-right: var(--border-width) solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow-y: auto;
+      padding: 16px 12px;
+      z-index: 30;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px 14px;
+      border-bottom: var(--border-width) solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--brand);
+      color: var(--brand-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand-subtitle { font-size: 11px; color: var(--text-muted); }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      border: var(--border-width) solid transparent;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .icon-btn:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Sidebar GitHub Widget */
+    .gh-sidebar-card {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-blur);
+      border: var(--border-width) solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 150ms ease;
+      cursor: pointer;
+    }
+    .gh-sidebar-card:hover { border-color: var(--border-strong); }
+    .gh-sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gh-user-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .gh-avatar-sm { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+    .status-dot.online { background: var(--success); }
+    .gh-sidebar-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Navigation Links */
+    .nav-group { margin-bottom: 14px; }
+    .nav-heading {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 4px 10px 6px;
+    }
+    .nav-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background 140ms ease, color 140ms ease;
+      margin-bottom: 2px;
+      text-align: left;
+    }
+    .nav-link-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .nav-link:hover { background: var(--bg-subtle); color: var(--text-primary); text-decoration: none; }
+    .nav-link.active {
+      background: var(--brand-soft);
+      color: var(--brand-soft-text);
+      font-weight: 600;
+    }
+    .nav-pill {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+    }
+    .nav-link.active .nav-pill { background: transparent; color: var(--brand-soft-text); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: var(--border-width) solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* ==========================================================================
+       Sticky Command Header & Style Switcher Popover
+       ========================================================================== */
+    .main-area { display: flex; flex-direction: column; min-width: 0; }
+
+    .command-bar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: color-mix(in srgb, var(--bg-canvas) 86%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: var(--border-width) solid var(--border-subtle);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mobile-menu-btn { display: none; }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+      min-width: 200px;
+    }
+    .search-wrap .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 58px 0 34px;
+      border-radius: var(--radius-sm);
+      border: var(--border-width) solid var(--border-subtle);
+      background: var(--bg-input);
+      font-size: 13.5px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border: var(--border-width) solid var(--border-subtle);
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-blur);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-fg);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: var(--brand-fg);
+    }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 12.5px; }
+    .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-subtle); border-color: transparent; color: var(--text-primary); }
+    .btn-danger { color: var(--danger-text); border-color: color-mix(in srgb, var(--danger) 40%, var(--border-subtle)); }
+    .btn-danger:hover { background: var(--danger-soft); }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: var(--border-width) solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      height: 36px;
+      align-items: center;
+    }
+    .seg-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: calc(var(--radius-sm) - 2px);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Style Switcher Popover */
+    .style-menu-anchor { position: relative; }
+    .style-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 340px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-pop);
+      padding: 14px;
+      z-index: 60;
+      display: none;
+    }
+    .style-popover.open { display: block; }
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .style-option {
+      border: var(--border-width) solid var(--border-subtle);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 140ms ease, transform 120ms ease;
+    }
+    .style-option:hover { border-color: var(--brand); }
+    .style-option.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .swatch-dots { display: flex; align-items: center; gap: 5px; }
+    .swatch-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.3); }
+    .style-opt-name { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+    .style-opt-desc { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
+
+    /* ==========================================================================
+       Canvas Body & Dashboard Home View
+       ========================================================================== */
+    .canvas-body {
+      padding: 22px 28px 60px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Dashboard Bento Grid */
+    .dash-hero-row {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .surface-box {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-blur);
+      border: var(--border-width) solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .dash-welcome-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .dash-welcome-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .dash-quick-form {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr auto;
+      gap: 8px;
+    }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi-box {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-blur);
+      border: var(--border-width) solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .kpi-num {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+    }
+    .progress-fill { height: 100%; background: var(--brand); transition: width 300ms ease; }
+
+    .dash-charts-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 400; }
+
+    /* Stacked Language Bar & Legend */
+    .lang-stacked-bar {
+      height: 12px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      margin-bottom: 14px;
+      background: var(--bg-subtle);
+    }
+    .lang-legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .lang-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+    .lang-legend-item:hover { background: var(--brand-soft); color: var(--brand-soft-text); }
+
+    /* Category Bullet Bars */
+    .bar-list { display: flex; flex-direction: column; gap: 9px; }
+    .bar-row { cursor: pointer; }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+    .bar-row:hover .bar-row-label { color: var(--brand); font-weight: 600; }
+
+    /* Dashboard Bottom Split: Pinned Spotlight + Live Timeline */
+    .dash-bottom-row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .spotlight-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: var(--border-width) solid var(--border-subtle);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spotlight-card:hover {
+      border-color: var(--brand);
+      background: var(--bg-surface-hover);
+    }
+
+    .timeline-list { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+    .timeline-item {
+      display: flex;
+      gap: 10px;
+      font-size: 12.5px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .tl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+      background: var(--brand);
+    }
+    .tl-dot.success { background: var(--success); }
+    .tl-dot.error { background: var(--danger); }
+
+    /* ==========================================================================
+       Repository List / Grid View Styles
+       ========================================================================== */
+    .capture-panel {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-blur);
+      border: var(--border-width) solid var(--brand);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card-hover);
+      display: none;
+    }
+    .capture-panel.open { display: block; }
+    .capture-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.3fr 170px auto;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title-group { display: flex; align-items: baseline; gap: 10px; }
+    .section-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .section-count { font-size: 12.5px; color: var(--text-muted); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .repo-card {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-blur);
+      border: var(--border-width) solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+      cursor: pointer;
+    }
+    .repo-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .repo-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .repo-title-wrap { min-width: 0; flex: 1; }
+    .repo-eyebrow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 1px 7px;
+      border-radius: var(--radius-sm);
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .badge-gh { background: var(--brand-soft); color: var(--brand-soft-text); }
+    .badge-personal { background: var(--purple-soft); color: var(--purple-text); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-success { background: var(--success-soft); color: var(--success-text); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning-text); }
+
+    .repo-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .repo-card:hover .repo-name { color: var(--brand); }
+
+    .pin-toggle {
+      width: 32px;
+      height: 32px;
+      margin: -4px -6px 0 0;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .pin-toggle:hover { background: var(--bg-subtle); color: var(--warning); }
+    .pin-toggle.pinned { color: var(--warning); }
+
+    .sync-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      background: var(--brand-soft);
+      color: var(--brand-soft-text);
+    }
+    .sync-pill.error { background: var(--danger-soft); color: var(--danger-text); }
+    .spinner {
+      width: 12px;
+      height: 12px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .repo-summary {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .repo-note-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--warning-text);
+      background: var(--warning-soft);
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      line-height: 1.45;
+    }
+    .repo-note-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .chip:hover { background: var(--brand-soft); color: var(--brand-soft-text); }
+
+    .repo-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .repo-metrics { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .metric { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .lang-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+    .repo-quick-links { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .mini-action {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+    .mini-action:hover { background: var(--bg-subtle); color: var(--text-primary); text-decoration: none; }
+
+    /* Table View */
+    .projects-table-wrap {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-blur);
+      border: var(--border-width) solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+    .repo-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .repo-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-bottom: var(--border-width) solid var(--border-subtle);
+      background: var(--bg-subtle);
+      white-space: nowrap;
+    }
+    .repo-table td { padding: 11px 14px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+    .repo-table tr:last-child td { border-bottom: none; }
+    .repo-table tbody tr { cursor: pointer; }
+    .repo-table tbody tr:hover { background: var(--bg-surface-hover); }
+
+    /* ==========================================================================
+       Drawer & Modals
+       ========================================================================== */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+      display: none;
+    }
+    .scrim.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 620px;
+      height: 100dvh;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      border-left: var(--border-width) solid var(--border-subtle);
+      box-shadow: var(--shadow-pop);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      padding: 16px 22px;
+      border-bottom: var(--border-width) solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-body { padding: 20px 22px 40px; overflow-y: auto; flex: 1; }
+
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      backdrop-filter: blur(2px);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-wrap.open { display: flex; }
+    .modal-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      border: var(--border-width) solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-pop);
+    }
+    .modal-head {
+      padding: 16px 22px;
+      border-bottom: var(--border-width) solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16.5px; font-weight: 600; }
+    .modal-content { padding: 20px 22px; overflow-y: auto; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; }
+    .field-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .control {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: var(--border-width) solid var(--border-subtle);
+      background: var(--bg-input);
+      font-size: 13.5px;
+    }
+    .control:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }
+    select.control { height: 36px; padding-top: 0; padding-bottom: 0; }
+
+    .code-pre {
+      background: var(--bg-code);
+      color: var(--text-code);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .tabs-bar { display: flex; gap: 4px; border-bottom: var(--border-width) solid var(--border-subtle); margin-bottom: 16px; }
+    .tab-item {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab-item.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+
+    .release-box {
+      border: var(--border-width) solid var(--border-subtle);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .asset-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg-surface);
+      border: var(--border-width) solid var(--border-subtle);
+      color: var(--text-primary);
+      margin: 6px 6px 0 0;
+    }
+    .asset-dl:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+
+    .empty-box {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .empty-box h3 { font-size: 15.5px; color: var(--text-primary); margin-bottom: 6px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-pop);
+      z-index: 200;
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .dash-hero-row { grid-template-columns: 1fr; }
+      .dash-charts-row { grid-template-columns: 1fr; }
+      .dash-bottom-row { grid-template-columns: 1fr; }
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .capture-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0; top: 0; bottom: 0;
+        width: 272px;
+        transform: translateX(-100%);
+        transition: transform 200ms ease;
+        z-index: 95;
+      }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .command-bar { padding: 10px 16px; }
+      .canvas-body { padding: 16px 16px 48px; }
+      .dash-quick-form { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid-4 { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+      .style-popover { right: -40px; width: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- ==================== Left Fixed Navigation Rail ==================== -->
+    <aside class="sidebar" id="appSidebar" aria-label="主导航栏">
+      <div class="brand-bar">
+        <div class="brand-left" onclick="setKindFilter('dashboard')" title="返回 Dashboard 首页">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">GitVault</div>
+            <div class="brand-subtitle">代码珍藏与双向同步库</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact GitHub Account Bidirectional Sync Status -->
+      <div class="gh-sidebar-card" onclick="openGhAccountModal()" role="button" tabindex="0" aria-label="管理个人 GitHub 双向同步">
+        <div class="gh-sidebar-top">
+          <div class="gh-user-row">
+            <img id="sbGhAvatar" class="gh-avatar-sm" style="display:none" alt="" />
+            <svg id="sbGhDefaultIcon" class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.53 11.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5z"/></svg>
+            <span id="sbGhName" style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">接入个人 GitHub</span>
+          </div>
+          <span id="sbGhDot" class="status-dot"></span>
+        </div>
+        <div class="gh-sidebar-meta">
+          <span id="sbGhSub">通过 Token 开启双向同步</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+
+      <!-- Primary Navigation -->
+      <div class="nav-group">
+        <div class="nav-heading">主工作区</div>
+        <button class="nav-link active" data-filter-kind="dashboard" onclick="setKindFilter('dashboard')">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>总览首页 (Dashboard)</span>
+          </span>
+        </button>
+        <button class="nav-link" data-filter-kind="all" onclick="setKindFilter('all')">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>全部仓库列表</span>
+          </span>
+          <span class="nav-pill" id="cntAll">0</span>
+        </button>
+        <button class="nav-link" data-filter-kind="personal" onclick="setKindFilter('personal')">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>我的个人项目</span>
+          </span>
+          <span class="nav-pill" id="cntPersonal">0</span>
+        </button>
+        <button class="nav-link" data-filter-kind="github_star" onclick="setKindFilter('github_star')">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>GitHub 好项目集锦</span>
+          </span>
+          <span class="nav-pill" id="cntGh">0</span>
+        </button>
+        <button class="nav-link" data-filter-kind="pinned" onclick="setKindFilter('pinned')">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>重点置顶常看</span>
+          </span>
+          <span class="nav-pill" id="cntPinned">0</span>
+        </button>
+      </div>
+
+      <!-- Categories -->
+      <div class="nav-group">
+        <div class="nav-heading">领域分类</div>
+        <div id="categoryNavList"></div>
+      </div>
+
+      <!-- Footer Utilities -->
+      <div class="sidebar-footer">
+        <button class="nav-link" onclick="openPersonalModal()">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>本机目录自动上传</span>
+          </span>
+        </button>
+        <button class="nav-link" onclick="openBatchModal()">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>批量导入与书签工具</span>
+          </span>
+        </button>
+        <button class="nav-link" onclick="openLogsModal()">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>同步活动日志</span>
+          </span>
+          <span class="nav-pill" id="sbSyncBadge" style="display:none">同步中</span>
+        </button>
+        <button class="nav-link" onclick="openSettingsModal()">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>同步规则与防限速</span>
+          </span>
+          <span class="nav-pill" id="sbPauseBadge" style="display:none;color:var(--warning-text)">已暂停</span>
+        </button>
+        <a id="giteaTopLink" href="#" target="_blank" class="nav-link" style="text-decoration:none">
+          <span class="nav-link-left">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>打开 Gitea 代码底座</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ==================== Main Content Canvas ==================== -->
+    <div class="main-area">
+      <header class="command-bar">
+        <button class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="打开菜单">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <div class="search-wrap">
+          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="输入关键词直接全文检索仓库、AI 摘要、笔记或标签..." oninput="onSearchInput()" aria-label="全文检索项目" />
+          <span class="kbd-hint mono">Ctrl K</span>
+        </div>
+
+        <div class="toolbar-right">
+          <!-- List/Sort Controls (shown when in repository views) -->
+          <div id="repoViewControls" style="display:none;align-items:center;gap:8px">
+            <select id="sortSelect" class="control" style="width:auto;min-width:136px" onchange="renderWorkspace()" aria-label="排序规则">
+              <option value="recent">最新收录优先</option>
+              <option value="synced">最近同步时间</option>
+              <option value="stars">GitHub Stars</option>
+              <option value="releases">Release 数量</option>
+            </select>
+
+            <div class="segmented" role="group" aria-label="视图切换">
+              <button class="seg-btn active" id="viewGridBtn" onclick="setViewMode('grid')" title="卡片网格视图">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>卡片</span>
+              </button>
+              <button class="seg-btn" id="viewListBtn" onclick="setViewMode('list')" title="紧凑表格视图">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>列表</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6-Theme Style Switcher -->
+          <div class="style-menu-anchor" id="styleMenuAnchor">
+            <button class="btn" onclick="toggleStylePopover(event)" aria-label="切换页面主题风格">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              <span id="currentStyleLabel">界面风格</span>
+            </button>
+            <div class="style-popover" id="stylePopover" role="menu">
+              <div style="font-size:12.5px;font-weight:600;color:var(--text-secondary)">选择页面视觉风格（实时切换并自动记忆）</div>
+              <div class="style-grid" id="styleGridMount"></div>
+            </div>
+          </div>
+
+          <button class="btn" onclick="openSettingsModal()" title="配置并发、冷却间隔、API 限流保护与分批策略">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="topRulesBtnLabel">同步规则</span>
+          </button>
+
+          <button class="btn" onclick="syncAllProjects()" title="按当前分批与防限速规则触发巡检">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>温和巡检</span>
+          </button>
+
+          <button class="btn btn-primary" onclick="toggleCapturePanel()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>收录好项目</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="canvas-body">
+        <!-- Expandable Quick-Drop Composer (available on any view) -->
+        <section id="capturePanel" class="capture-panel" aria-label="快速收录 GitHub 仓库">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px">
+              <svg class="icon" style="color:var(--brand)" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              粘贴 GitHub 仓库链接一键镜像归档（源码 + 分支/Tag + 全量 Release 附件 + AI 记忆卡片）
+            </div>
+            <button class="icon-btn" style="width:28px;height:28px" onclick="toggleCapturePanel(false)" aria-label="收起输入框">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <form class="capture-grid" onsubmit="submitQuickAdd(event)">
+            <input id="quickUrlInput" class="control" type="text" placeholder="https://github.com/owner/repo 或 owner/repo（支持空格分隔多个）" required aria-label="GitHub 仓库链接" />
+            <input id="quickNoteInput" class="control" type="text" placeholder="可选备注：为什么收藏它 / 准备用在哪" aria-label="收藏备注" />
+            <select id="quickCatSelect" class="control" aria-label="项目分类">
+              <option value="">AI 自动分类</option>
+            </select>
+            <button id="quickSubmitBtn" type="submit" class="btn btn-primary">立即归档</button>
+          </form>
+        </section>
+
+        <!-- ==================== VIEW A: DASHBOARD HOME PAGE ==================== -->
+        <div id="dashboardView"></div>
+
+        <!-- ==================== VIEW B: REPOSITORY EXPLORER ==================== -->
+        <div id="explorerView" style="display:none">
+          <div class="section-bar">
+            <div class="section-title-group">
+              <h1 class="section-title" id="currentSectionTitle">全部仓库</h1>
+              <span class="section-count tabular" id="currentSectionCount">0 个仓库</span>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-sm btn-ghost" onclick="setKindFilter('dashboard')">← 返回总览首页</button>
+              <button id="activeFilterClear" class="btn btn-sm btn-ghost" style="display:none" onclick="resetFilters()">重置筛选</button>
+            </div>
+          </div>
+          <div id="projectsMount"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scrims & Right Drawer -->
+  <div class="scrim" id="mobileScrim" onclick="toggleMobileSidebar(false)"></div>
+  <div class="scrim" id="drawerScrim" onclick="closeDetailDrawer()"></div>
+  <aside class="drawer" id="detailDrawer" aria-label="项目详情面板">
+    <div class="drawer-header">
+      <div style="min-width:0">
+        <div id="drawerBadges" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"></div>
+        <h2 id="drawerTitle" style="font-size:17.5px;font-weight:700;word-break:break-word">项目详情</h2>
+      </div>
+      <button class="icon-btn" onclick="closeDetailDrawer()" aria-label="关闭详情抽屉">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- ==================== Modals ==================== -->
+  <!-- Personal GitHub Sync Modal -->
+  <div class="modal-wrap" id="ghAccountModal" onclick="if(event.target===this)closeModal('ghAccountModal')">
+    <div class="modal-card" style="max-width:840px">
+      <div class="modal-head">
+        <h2>个人 GitHub 账号接入 & 本地 ↔ 云端双向互相同步</h2>
+        <button class="icon-btn" onclick="closeModal('ghAccountModal')" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <div id="ghConnectedCard" style="display:none;margin-bottom:16px"></div>
+
+        <form onsubmit="submitConnectGhAccount(event)" style="background:var(--bg-subtle);padding:16px;border-radius:var(--radius-md);border:var(--border-width) solid var(--border-subtle);margin-bottom:20px">
+          <div class="field">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+              <label style="margin:0">GitHub Personal Access Token（需具备 <code>repo</code> 读写权限）</label>
+              <a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:user&description=GitVault-BidirectionalSync" target="_blank" class="btn btn-sm" style="text-decoration:none">
+                去 GitHub 生成预勾选权限的 Token ↗
+              </a>
+            </div>
+            <input id="ghAccTokenInput" class="control" type="password" placeholder="粘贴 ghp_... 或 github_pat_...（已连接状态下留空可仅修改下方策略）" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:14px;font-size:13px">
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+              <input type="checkbox" id="ghAccBidir" checked style="margin-top:3px" />
+              <span><strong>启用本地 ↔ GitHub 自动双向同步</strong><br/><small style="color:var(--text-muted)">自动快进或无冲突合并，冲突时自动另存备份分支</small></span>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+              <input type="checkbox" id="ghAccPullOwn" checked style="margin-top:3px" />
+              <span><strong>自动拉取云端个人仓库到本地</strong><br/><small style="color:var(--text-muted)">发现你名下的公开与私有库并拉取到本地 Gitea</small></span>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+              <input type="checkbox" id="ghAccPushLocal" checked style="margin-top:3px" />
+              <span><strong>自动将本地个人项目推送到 GitHub</strong><br/><small style="color:var(--text-muted)">自动建同名库并严格保持私有 / 公开可见性</small></span>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+              <input type="checkbox" id="ghAccSyncRels" checked style="margin-top:3px" />
+              <span><strong>双向同步 Releases 与安装包附件</strong><br/><small style="color:var(--text-muted)">本地与云端 Release 二进制附件自动双向补齐</small></span>
+            </label>
+          </div>
+
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-muted);margin-bottom:14px;cursor:pointer">
+            <input type="checkbox" id="ghAccForks" /> 同时拉取我在 GitHub 上 Fork 他人的仓库作为个人项目
+          </label>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="ghConnectSubmitBtn" type="submit" class="btn btn-primary">保存并立即启动双向同步</button>
+            <button type="button" class="btn" onclick="triggerReconcileNow()">立即扫描云端新仓库并对齐</button>
+          </div>
+        </form>
+
+        <h3 style="font-size:14.5px;font-weight:600;margin-bottom:10px">个人项目云端互通状态清单</h3>
+        <div class="projects-table-wrap">
+          <table class="repo-table">
+            <thead>
+              <tr>
+                <th>个人项目</th>
+                <th>可见性</th>
+                <th>本地 Gitea</th>
+                <th>GitHub 云端</th>
+                <th>云端同步</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="personalSyncTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal Auto-Upload Modal -->
+  <div class="modal-wrap" id="personalModal" onclick="if(event.target===this)closeModal('personalModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>个人项目本机自动上传与新建仓库</h2>
+        <button class="icon-btn" onclick="closeModal('personalModal')" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <div class="tabs-bar">
+          <button class="tab-item active" id="pTabBtn1" onclick="switchPersonalTab(1)">本机开发目录定时自动上传（推荐）</button>
+          <button class="tab-item" id="pTabBtn2" onclick="switchPersonalTab(2)">在网页直接新建个人仓库</button>
+        </div>
+
+        <div id="personalTab1">
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px">
+            绑定本机工作区目录后，同步脚本会自动初始化 Git、排除 <code>.env</code>/私钥与超大文件、增量推送至本地 GitVault 服务器，并经<strong>自动脱敏网关</strong>安全同步至你的个人 GitHub。
+          </p>
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
+            <div class="field">
+              <label>本机个人项目工作区路径</label>
+              <input id="wsPathInput" class="control" value="D:\Projects" oninput="updatePsCommand()" />
+            </div>
+            <div class="field">
+              <label>自动巡检上传间隔（分钟）</label>
+              <input id="wsIntervalInput" class="control" type="number" value="30" min="5" max="1440" oninput="updatePsCommand()" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Windows PowerShell 一键安装命令</label>
+            <pre class="code-pre" id="psOneLiner"></pre>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('psOneLiner').innerText)">复制命令</button>
+              <a id="dlPsLink" class="btn btn-sm" href="/api/client/install_windows_sync.ps1" style="text-decoration:none">下载 .ps1 脚本</a>
+              <a class="btn btn-sm" href="/api/client/gitvault_autosync.py" style="text-decoration:none">下载跨平台 gitvault_autosync.py</a>
+            </div>
+          </div>
+          <div class="field">
+            <label>单独上传某一个本地文件夹命令</label>
+            <pre class="code-pre">python "$HOME\.gitvault-sync\gitvault_autosync.py" --project "D:\MyProject" --private --note "项目备忘说明"</pre>
+          </div>
+        </div>
+
+        <div id="personalTab2" style="display:none">
+          <form onsubmit="submitCreatePersonal(event)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="field">
+                <label>仓库英文标识名 *</label>
+                <input id="newPersonalRepo" class="control" placeholder="例如 my-tool" required />
+              </div>
+              <div class="field">
+                <label>展示标题</label>
+                <input id="newPersonalTitle" class="control" placeholder="例如：日常自动化脚本集" />
+              </div>
+            </div>
+            <div class="field">
+              <label>功能简介</label>
+              <input id="newPersonalDesc" class="control" placeholder="简述该个人项目用途" />
+            </div>
+            <div class="field">
+              <label>个人记忆笔记</label>
+              <textarea id="newPersonalNote" class="control" rows="3" placeholder="记录设计思路、部署位置或运行方法..."></textarea>
+            </div>
+            <div style="display:flex;gap:20px;margin-bottom:16px;flex-wrap:wrap;font-size:13px">
+              <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer">
+                <input type="checkbox" id="newPersonalPrivate" checked /> 设为私有仓库（GitHub 同为 Private）
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer">
+                <input type="checkbox" id="newPersonalGhSync" checked /> 自动双向同步至个人 GitHub
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">创建个人仓库</button>
+          </form>
+          <div id="createdPersonalGuide" style="display:none;margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Batch Modal -->
+  <div class="modal-wrap" id="batchModal" onclick="if(event.target===this)closeModal('batchModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>批量导入好项目 & 浏览器一键投递书签</h2>
+        <button class="icon-btn" onclick="closeModal('batchModal')" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <div class="field">
+          <label>浏览器书签栏小工具（将下方按钮直接拖拽到浏览器顶部书签栏）</label>
+          <p class="field-hint" style="margin-bottom:10px">浏览任意 GitHub 仓库页面时点一下该书签，即可直接跳转投递进 GitVault。</p>
+          <a id="bookmarkletBtn" href="#" class="btn btn-primary btn-sm" onclick="alert('请按住鼠标左键将此按钮拖到浏览器书签栏！');return false;" style="text-decoration:none">
+            收入 GitVault 集锦
+          </a>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border-subtle);margin:18px 0" />
+        <form onsubmit="submitImportStars(event)">
+          <div class="field">
+            <label>从 GitHub 用户 Starred 列表批量导入到集锦</label>
+            <div style="display:grid;grid-template-columns:2fr 110px auto;gap:10px">
+              <input id="starUsernameInput" class="control" placeholder="输入 GitHub 用户名" required />
+              <input id="starLimitInput" class="control" type="number" value="20" min="1" max="200" />
+              <button type="submit" class="btn btn-primary" id="importStarsBtn">导入 Stars</button>
+            </div>
+          </div>
+        </form>
+        <hr style="border:none;border-top:1px solid var(--border-subtle);margin:18px 0" />
+        <form onsubmit="submitBatchUrls(event)">
+          <div class="field">
+            <label>多行批量粘贴 GitHub 链接</label>
+            <textarea id="batchUrlsTextarea" class="control" rows="5" placeholder="每行一个 GitHub 链接或 owner/repo"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">批量加入归档队列</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync Rules & Anti-Rate-Limit Control Center Modal -->
+  <div class="modal-wrap" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
+    <div class="modal-card" style="max-width:860px">
+      <div class="modal-head">
+        <h2>同步规则设定 & GitHub 普通账号防限速中心</h2>
+        <button class="icon-btn" onclick="closeModal('settingsModal')" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <!-- Live GitHub Quota & Queue Action Bar -->
+        <div style="background:var(--bg-subtle);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+            <div>
+              <div style="font-size:13.5px;font-weight:600">GitHub REST API 实时剩余配额：<span id="rlRemainingText" class="mono" style="color:var(--success-text)">-- / --</span></div>
+              <div id="rlSubText" style="font-size:12px;color:var(--text-muted)">当剩余额度低于安全保护线时，系统将自动推迟后台巡检直至整点重置</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm" onclick="refreshRateLimitNow()">刷新配额</button>
+              <button type="button" class="btn btn-sm" id="pauseQueueBtn" onclick="toggleQueuePause()">暂停同步队列</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="clearSyncQueue()">清空排队 (<span id="modalQueueCnt">0</span>)</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="rlProgressBar" class="progress-fill" style="width:100%;background:var(--success)"></div>
+          </div>
+        </div>
+
+        <div class="tabs-bar">
+          <button type="button" class="tab-item active" id="sTabBtn1" onclick="switchSettingsTab(1)">同步节流与防限速规则</button>
+          <button type="button" class="tab-item" id="sTabBtn3" onclick="switchSettingsTab(3)">上传 GitHub 隐私脱敏</button>
+          <button type="button" class="tab-item" id="sTabBtn2" onclick="switchSettingsTab(2)">AI 记忆摘要模型设置</button>
+        </div>
+
+        <form onsubmit="submitSettings(event)">
+          <div id="settingsTab1">
+            <!-- One-click Presets -->
+            <div class="field">
+              <label>一键套用预设方案（点击后下方参数自动填充并立即生效）</label>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+                <button type="button" class="style-option" onclick="applySyncPreset('safe')">
+                  <div class="style-opt-name">普通账号稳妥防限速（推荐）</div>
+                  <div class="style-opt-desc">1 并发 · 库间休息 10s · API 间隔 500ms · 单轮 6 库 · 集锦 24h · 跳过校验碎文件</div>
+                </button>
+                <button type="button" class="style-option" onclick="applySyncPreset('balanced')">
+                  <div class="style-opt-name">均衡标准模式</div>
+                  <div class="style-opt-desc">1 并发 · 库间休息 5s · API 间隔 300ms · 单轮 12 库 · 个人 4h / 集锦 12h</div>
+                </button>
+                <button type="button" class="style-option" onclick="applySyncPreset('full')">
+                  <div class="style-opt-name">全量深度归档模式</div>
+                  <div class="style-opt-desc">2 并发 · 库间休息 2s · 单轮不限 · 拉取全部历史 Release 与全部附件</div>
+                </button>
+              </div>
+            </div>
+
+            <div style="font-size:13px;font-weight:600;color:var(--brand);margin:14px 0 8px">1. 并发与请求节流控制（避免触发 GitHub Secondary Rate Limit 风控）</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px">
+              <div class="field">
+                <label>最大同时同步仓库数 (1~4)</label>
+                <input id="cfgMaxConc" class="control" type="number" min="1" max="4" value="1" />
+                <div class="field-hint">普通账号强烈建议保持 1 串行</div>
+              </div>
+              <div class="field">
+                <label>仓库间冷却休息时间（秒）</label>
+                <input id="cfgCooldownSec" class="control" type="number" min="0" max="600" value="8" />
+                <div class="field-hint">拉完一个库后等待几秒再拉下一个</div>
+              </div>
+              <div class="field">
+                <label>API 单次请求间隔（毫秒）</label>
+                <input id="cfgApiDelayMs" class="control" type="number" min="0" max="5000" value="400" />
+                <div class="field-hint">防止短时间高频翻页触发 403</div>
+              </div>
+              <div class="field">
+                <label>Release 附件传输间隔（秒）</label>
+                <input id="cfgAssetDelaySec" class="control" type="number" min="0" max="120" value="2" />
+                <div class="field-hint">每个安装包下载/上传后休眠秒数</div>
+              </div>
+            </div>
+
+            <div style="font-size:13px;font-weight:600;color:var(--brand);margin:8px 0 8px">2. 分批滚动轮询、差异化周期与配额保护</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px">
+              <div class="field">
+                <label>单轮自动巡检最多排队数</label>
+                <input id="cfgMaxCycle" class="control" type="number" min="0" max="500" value="8" />
+                <div class="field-hint">按最久未更新轮流排（0=不限）</div>
+              </div>
+              <div class="field">
+                <label>API 剩余配额保护线</label>
+                <input id="cfgMinQuota" class="control" type="number" min="0" max="4500" value="300" />
+                <div class="field-hint">低于该值暂停后台巡检</div>
+              </div>
+              <div class="field">
+                <label>个人项目巡检周期（小时）</label>
+                <input id="cfgSyncHours" class="control" type="number" min="1" max="168" value="6" />
+              </div>
+              <div class="field">
+                <label>好项目集锦巡检周期（小时）</label>
+                <input id="cfgStarsSyncHours" class="control" type="number" min="1" max="720" value="24" />
+                <div class="field-hint">他人项目建议 24h 巡检一次</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:14px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg-subtle)">
+              <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="cfgSmartSkip" checked />
+                <strong>启用上游无变更智能秒跳</strong>（无新提交与新发版时直接跳过，节省 85%+ API 额度）
+              </label>
+              <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap">
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+                  <input type="checkbox" id="cfgQuietEnabled" /> 错峰静默时段（不自动巡检）：
+                </label>
+                <input id="cfgQuietStart" class="control" type="number" min="0" max="23" value="9" style="width:64px;padding:4px 8px" />
+                <span>点 至</span>
+                <input id="cfgQuietEnd" class="control" type="number" min="0" max="23" value="18" style="width:64px;padding:4px 8px" />
+                <span>点</span>
+              </div>
+            </div>
+
+            <div style="font-size:13px;font-weight:600;color:var(--brand);margin:8px 0 8px">3. Release 同步范围与无用碎文件过滤</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px">
+              <div class="field">
+                <label>单库最多拉取最近 N 个 Release</label>
+                <input id="cfgMaxRels" class="control" type="number" min="0" max="500" value="10" />
+                <div class="field-hint">0 = 全量拉取全部历史发版</div>
+              </div>
+              <div class="field">
+                <label>单附件体积上限（MB，0=不限）</label>
+                <input id="cfgMaxAssetMb" class="control" type="number" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label>自动跳过附件后缀/关键词（逗号分隔）</label>
+                <input id="cfgSkipPatterns" class="control" placeholder=".sha256,.sha512,.sig,.asc,.sbom" />
+                <div class="field-hint">跳过校验签名碎文件可减少一半以上下载请求</div>
+              </div>
+            </div>
+            <div class="field">
+              <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfgDlAssets" checked /> 自动下载并归档 Release 二进制安装包到本地 Gitea
+              </label>
+            </div>
+          </div>
+
+          <div id="settingsTab2" style="display:none">
+            <div class="field">
+              <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+                <input type="checkbox" id="cfgLlmEnabled" checked /> 启用 AI 自动阅读 README 生成中文记忆摘要与领域分类
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
+              <div class="field">
+                <label>OpenAI 兼容接口 Base URL</label>
+                <input id="cfgLlmUrl" class="control" />
+              </div>
+              <div class="field">
+                <label>模型名称</label>
+                <input id="cfgLlmModel" class="control" />
+              </div>
+            </div>
+            <div class="field">
+              <label>模型 API Key</label>
+              <input id="cfgLlmKey" class="control" type="password" />
+            </div>
+          </div>
+
+          <div id="settingsTab3" style="display:none">
+            <div style="background:var(--bg-subtle);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--text-secondary)">
+              <strong>本地完整保留 · 上云自动脱敏：</strong>你的内网 Gitea 仓库保留原始完整配置与个人笔记；当向 GitHub 云端同步个人项目代码、仓库简介与 Release 说明时，系统自动按以下规则拦截并脱敏敏感信息。
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer">
+                <input type="checkbox" id="cfgSanEnabled" checked /> 启用上传 GitHub 自动隐私脱敏防护（强烈推荐保持开启）
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="cfgSanStripEnv" checked /> 自动从上传 GitHub 的快照中剔除 <code>.env</code>、<code>*.pem</code>、<code>*.key</code>、<code>id_rsa</code>、<code>*credentials*.json</code> 等高危密钥文件
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="cfgSanSecrets" checked /> 自动打码代码与文档中的 API Key / GitHub Token / 私钥块 / URL 内嵌密码
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="cfgSanIpsPaths" checked /> 自动脱敏内网真实私有 IP（如 <code>192.168.x.x</code> / <code>10.x.x.x</code>）与本机用户路径（如 <code>C:\Users\USER</code>）
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="cfgSanNoreply" checked /> 提交至 GitHub 时自动脱敏个人邮箱并统一使用 <code>users.noreply.github.com</code> 隐私邮箱
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                <input type="checkbox" id="cfgAutoEnsureRelease" checked /> <strong>上传个人项目时自动补齐语义化 Tag（如 <code>v1.0.0</code>）与完整 GitHub Release 发行包</strong>（公开库始终强制开启全量脱敏）
+              </label>
+            </div>
+            <div class="field">
+              <label>自定义脱敏敏感词 / 内网域名替换词表（每行或逗号分隔，支持 <code>敏感原词=&gt;替换占位词</code>）</label>
+              <textarea id="cfgSanCustomWords" class="control mono" rows="3" placeholder="例如：&#10;internal.corp.com=>example.com&#10;my_admin_user=>admin&#10;内部专有项目代号"></textarea>
+              <div class="field-hint">不写 <code>=&gt;</code> 时默认替换为 <code>&lt;REDACTED&gt;</code>；支持内网域名、服务器账号、业务系统域名等精准替换</div>
+            </div>
+            <div style="background:var(--bg-subtle);padding:12px;border-radius:var(--radius-sm);margin-bottom:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span style="font-size:12.5px;font-weight:600">实时脱敏效果自检预览</span>
+                <button type="button" class="btn btn-sm" onclick="previewSanitizeNow()">测试脱敏效果</button>
+              </div>
+              <textarea id="sanPreviewInput" class="control mono" rows="2" placeholder="粘贴一段包含内网 IP、本机路径、邮箱或密钥的示例文本点击右侧测试...">Server: http://192.168.1.100:3088, Path: C:\Users\USER\project, Key: <REDACTED_API_KEY></textarea>
+              <pre id="sanPreviewOutput" class="code-pre" style="margin-top:8px;display:none"></pre>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:10px;border-top:1px solid var(--border-subtle)">
+            <button type="button" class="btn" onclick="closeModal('settingsModal')">取消</button>
+            <button type="submit" class="btn btn-primary">保存全部规则设定</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity Logs Modal -->
+  <div class="modal-wrap" id="logsModal" onclick="if(event.target===this)closeModal('logsModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>后台同步与归档活动日志</h2>
+        <button class="icon-btn" onclick="closeModal('logsModal')" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-content" id="logsContainer" style="max-height:68dvh"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STYLE_PRESETS = [
+      { id: "swiss-light", name: "瑞士极简白", desc: "清爽纯净 · 高对比网格", swatches: ["#f8fafc", "#ffffff", "#2563eb", "#0f172a"] },
+      { id: "obsidian-dark", name: "曜石极客黑", desc: "深邃护眼 · OLED 暗夜", swatches: ["#090b10", "#131722", "#3b82f6", "#10b981"] },
+      { id: "aurora-glass", name: "极光毛玻璃", desc: "流光渐变 · 半透磨砂层", swatches: ["#eef2ff", "#4f46e5", "#0ea5e9", "#10b981"] },
+      { id: "editorial-warm", name: "纸感人文暖调", desc: "羊皮暖纸 · 衬线书卷风", swatches: ["#faf7f2", "#f2ede4", "#b45309", "#1c1917"] },
+      { id: "brutalist-bauhaus", name: "新粗野几何", desc: "硬边阴影 · 包豪斯张力", swatches: ["#fefce8", "#ffffff", "#18181b", "#1d4ed8"] },
+      { id: "matrix-terminal", name: "赛博终端绿", desc: "扫描网格 · 等宽黑客屏", swatches: ["#040806", "#0a130e", "#10b981", "#34d399"] },
+    ];
+
+    const LANG_COLORS = {
+      "Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#eab308",
+      "Go": "#00ADD8", "Rust": "#dea584", "C#": "#178600", "Kotlin": "#A97BFF",
+      "Java": "#b07219", "Shell": "#22c55e", "C++": "#f34b7d", "HTML": "#e34c26",
+      "Vue": "#41b883", "CSS": "#6366f1", "PowerShell": "#0284c7"
+    };
+
+    let STATE = {
+      projects: [],
+      stats: null,
+      rate_limit: { limit: 5000, remaining: 5000, reset_time: "" },
+      sync_rules: {},
+      categories: [],
+      category_counts: {},
+      logs: [],
+      gh_account: { connected: false },
+      gitea_public_url: `${window.location.protocol}//${window.location.hostname}:3089`,
+      portal_public_url: window.location.origin,
+      filterKind: "dashboard",
+      filterCategory: "",
+      viewMode: localStorage.getItem("gv_view") || "grid",
+      styleId: localStorage.getItem("gv_style") || "swiss-light",
+    };
+    let pollTimer = null;
+
+    /* ==================== Multi-Style Switcher ==================== */
+    function applyStylePreset(styleId) {
+      const preset = STYLE_PRESETS.find(s => s.id === styleId) || STYLE_PRESETS[0];
+      STATE.styleId = preset.id;
+      document.documentElement.setAttribute("data-style", preset.id);
+      localStorage.setItem("gv_style", preset.id);
+      document.getElementById("currentStyleLabel").textContent = preset.name;
+      renderStyleMenu();
+    }
+
+    function renderStyleMenu() {
+      const mount = document.getElementById("styleGridMount");
+      if (!mount) return;
+      mount.innerHTML = STYLE_PRESETS.map(s => {
+        const active = s.id === STATE.styleId ? "active" : "";
+        const dots = s.swatches.map(c => `<span class="swatch-dot" style="background:${c}"></span>`).join("");
+        return `<button type="button" class="style-option ${active}" onclick="selectStylePreset('${s.id}')">
+          <div class="swatch-dots">${dots}</div>
+          <div class="style-opt-name">${escapeHtml(s.name)}</div>
+          <div class="style-opt-desc">${escapeHtml(s.desc)}</div>
+        </button>`;
+      }).join("");
+    }
+
+    function selectStylePreset(id) {
+      applyStylePreset(id);
+      document.getElementById("stylePopover").classList.remove("open");
+      showToast(`已切换为「${STYLE_PRESETS.find(s => s.id === id).name}」风格`);
+    }
+
+    function toggleStylePopover(ev) {
+      ev.stopPropagation();
+      document.getElementById("stylePopover").classList.toggle("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const anchor = document.getElementById("styleMenuAnchor");
+      if (anchor && !anchor.contains(e.target)) {
+        document.getElementById("stylePopover").classList.remove("open");
+      }
+    });
+
+    /* ==================== Utilities ==================== */
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeJsArg(s) {
+      return escapeHtml(JSON.stringify(String(s || "")));
+    }
+
+    async function copyText(txt) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("已复制到剪贴板");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("已复制到剪贴板");
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    async function readApiJson(resp) {
+      const rawText = await resp.text();
+      let data = {};
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error(`服务器响应异常 (HTTP ${resp.status}): ${rawText.slice(0, 120)}`);
+        }
+      }
+      if (!resp.ok) {
+        throw new Error(data.detail || data.message || `请求失败 (HTTP ${resp.status})`);
+      }
+      return data;
+    }
+
+    function toggleMobileSidebar(force) {
+      const sb = document.getElementById("appSidebar");
+      const sc = document.getElementById("mobileScrim");
+      const next = typeof force === "boolean" ? force : !sb.classList.contains("mobile-open");
+      sb.classList.toggle("mobile-open", next);
+      sc.classList.toggle("open", next);
+    }
+
+    function toggleCapturePanel(force) {
+      const p = document.getElementById("capturePanel");
+      const next = typeof force === "boolean" ? force : !p.classList.contains("open");
+      p.classList.toggle("open", next);
+      if (next) setTimeout(() => document.getElementById("quickUrlInput").focus(), 50);
+    }
+
+    function setViewMode(mode) {
+      STATE.viewMode = mode;
+      localStorage.setItem("gv_view", mode);
+      document.getElementById("viewGridBtn").classList.toggle("active", mode === "grid");
+      document.getElementById("viewListBtn").classList.toggle("active", mode === "list");
+      renderWorkspace();
+    }
+
+    function onSearchInput() {
+      const q = document.getElementById("searchInput").value.trim();
+      if (q && STATE.filterKind === "dashboard") {
+        STATE.filterKind = "all";
+        renderSidebarCounts();
+      }
+      renderWorkspace();
+    }
+
+    /* ==================== Fetch & Render Cycle ==================== */
+    async function fetchOverview() {
+      try {
+        const resp = await fetch("/api/overview");
+        const data = await readApiJson(resp);
+        STATE.projects = data.projects || [];
+        STATE.stats = data.stats || {};
+        STATE.rate_limit = data.rate_limit || STATE.rate_limit;
+        STATE.sync_rules = data.sync_rules || {};
+        STATE.categories = data.categories || [];
+        STATE.category_counts = data.category_counts || {};
+        STATE.logs = data.logs || [];
+        STATE.gh_account = data.gh_account || { connected: false };
+        STATE.gitea_public_url = data.gitea_public_url || STATE.gitea_public_url;
+        STATE.portal_public_url = data.portal_public_url || window.location.origin;
+
+        document.getElementById("giteaTopLink").href = STATE.gitea_public_url;
+        const paused = !!STATE.sync_rules.sync_paused;
+        document.getElementById("sbPauseBadge").style.display = paused ? "inline-block" : "none";
+        document.getElementById("topRulesBtnLabel").textContent = paused ? "规则 (已暂停)" : "同步规则";
+
+        renderSidebarGhWidget(STATE.gh_account, STATE.stats);
+        populateCategories();
+        renderSidebarCounts();
+        renderWorkspace();
+        renderRateLimitBarInModal();
+
+        if (document.getElementById("ghAccountModal").classList.contains("open")) {
+          renderPersonalSyncTable();
+        }
+
+        clearTimeout(pollTimer);
+        const delay = (STATE.stats && STATE.stats.syncing_count > 0) ? 2500 : 10000;
+        pollTimer = setTimeout(fetchOverview, delay);
+      } catch (e) {
+        console.error(e);
+        pollTimer = setTimeout(fetchOverview, 8000);
+      }
+    }
+
+    function renderSidebarGhWidget(acc, st) {
+      const av = document.getElementById("sbGhAvatar");
+      const defIcon = document.getElementById("sbGhDefaultIcon");
+      const nameEl = document.getElementById("sbGhName");
+      const dotEl = document.getElementById("sbGhDot");
+      const subEl = document.getElementById("sbGhSub");
+      const sbBadge = document.getElementById("sbSyncBadge");
+
+      if (st && st.syncing_count > 0) {
+        sbBadge.style.display = "inline-block";
+        sbBadge.textContent = st.syncing_count;
+      } else {
+        sbBadge.style.display = "none";
+      }
+
+      if (acc && acc.connected) {
+        if (acc.avatar) {
+          av.src = acc.avatar;
+          av.style.display = "block";
+          defIcon.style.display = "none";
+        }
+        nameEl.textContent = `@${acc.login}`;
+        dotEl.classList.add("online");
+        subEl.textContent = `双向互通中 · ${st ? st.personal_cloud_linked : 0} 个项目`;
+      } else {
+        av.style.display = "none";
+        defIcon.style.display = "block";
+        nameEl.textContent = "接入个人 GitHub";
+        dotEl.classList.remove("online");
+        subEl.textContent = "通过 Token 开启双向同步";
+      }
+    }
+
+    function populateCategories() {
+      const sel = document.getElementById("quickCatSelect");
+      if (sel.options.length <= 1) {
+        STATE.categories.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          sel.appendChild(opt);
+        });
+      }
+      const nav = document.getElementById("categoryNavList");
+      const allCats = [...new Set([...STATE.categories, ...Object.keys(STATE.category_counts)])];
+      nav.innerHTML = allCats.map(c => {
+        const cnt = STATE.category_counts[c] || 0;
+        if (cnt === 0 && !["AI / 大模型", "开发工具 / CLI", "Web / 前端", "运维 / 容器", "个人项目"].includes(c)) return "";
+        const active = STATE.filterCategory === c ? "active" : "";
+        return `<button class="nav-link ${active}" onclick="setCategoryFilter(${escapeJsArg(c)})">
+          <span class="nav-link-left"><span>${escapeHtml(c)}</span></span>
+          <span class="nav-pill">${cnt}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function renderSidebarCounts() {
+      document.getElementById("cntAll").textContent = STATE.projects.length;
+      document.getElementById("cntGh").textContent = STATE.projects.filter(p => p.kind === "github_star").length;
+      document.getElementById("cntPersonal").textContent = STATE.projects.filter(p => p.kind === "personal").length;
+      document.getElementById("cntPinned").textContent = STATE.projects.filter(p => p.pinned).length;
+
+      document.querySelectorAll("[data-filter-kind]").forEach(btn => {
+        btn.classList.toggle("active", STATE.filterKind === btn.dataset.filterKind && !STATE.filterCategory);
+      });
+    }
+
+    function setKindFilter(k) {
+      STATE.filterKind = k;
+      STATE.filterCategory = "";
+      toggleMobileSidebar(false);
+      renderSidebarCounts();
+      populateCategories();
+      renderWorkspace();
+    }
+
+    function setCategoryFilter(cat) {
+      if (STATE.filterCategory === cat) {
+        STATE.filterCategory = "";
+        STATE.filterKind = "all";
+      } else {
+        STATE.filterCategory = cat;
+        STATE.filterKind = "all";
+      }
+      toggleMobileSidebar(false);
+      renderSidebarCounts();
+      populateCategories();
+      renderWorkspace();
+    }
+
+    function jumpToLanguage(lang) {
+      STATE.filterKind = "all";
+      STATE.filterCategory = "";
+      document.getElementById("searchInput").value = lang;
+      renderSidebarCounts();
+      populateCategories();
+      renderWorkspace();
+    }
+
+    function filterByTag(ev, tag) {
+      ev.stopPropagation();
+      STATE.filterKind = "all";
+      document.getElementById("searchInput").value = tag;
+      renderSidebarCounts();
+      renderWorkspace();
+    }
+
+    function resetFilters() {
+      STATE.filterKind = "all";
+      STATE.filterCategory = "";
+      document.getElementById("searchInput").value = "";
+      renderSidebarCounts();
+      populateCategories();
+      renderWorkspace();
+    }
+
+    /* ==================== Master Workspace Router ==================== */
+    function renderWorkspace() {
+      const isDash = STATE.filterKind === "dashboard" && !STATE.filterCategory;
+      document.getElementById("dashboardView").style.display = isDash ? "block" : "none";
+      document.getElementById("explorerView").style.display = isDash ? "none" : "block";
+      document.getElementById("repoViewControls").style.display = isDash ? "none" : "inline-flex";
+
+      if (isDash) {
+        renderDashboardHome();
+      } else {
+        renderExplorerList();
+      }
+    }
+
+    /* ==================== DASHBOARD HOME PAGE ==================== */
+    function renderDashboardHome() {
+      const st = STATE.stats || {};
+      const acc = STATE.gh_account || {};
+      const projs = STATE.projects || [];
+      const total = projs.length || 0;
+      const personalCnt = st.personal_count || 0;
+      const starsCnt = st.github_stars_count || 0;
+      const personalPct = total > 0 ? Math.round((personalCnt / total) * 100) : 50;
+
+      const aiCovered = projs.filter(p => (p.ai_summary || "").trim().length > 0).length;
+      const noteCovered = projs.filter(p => (p.personal_note || "").trim().length > 0).length;
+      const aiPct = total > 0 ? Math.round((aiCovered / total) * 100) : 0;
+
+      // 1. Language Distribution
+      const langMap = {};
+      projs.forEach(p => {
+        const l = p.language || "其他 / 文档";
+        langMap[l] = (langMap[l] || 0) + 1;
+      });
+      const langEntries = Object.entries(langMap).sort((a, b) => b[1] - a[1]);
+      const langBarSegments = langEntries.map(([lang, cnt]) => {
+        const pct = Math.max(3, (cnt / Math.max(1, total)) * 100);
+        const col = LANG_COLORS[lang] || "var(--brand)";
+        return `<div style="width:${pct}%;background:${col}" title="${escapeHtml(lang)}: ${cnt} 个项目"></div>`;
+      }).join("");
+      const langLegend = langEntries.slice(0, 8).map(([lang, cnt]) => {
+        const col = LANG_COLORS[lang] || "var(--brand)";
+        return `<div class="lang-legend-item" onclick="jumpToLanguage(${escapeJsArg(lang)})">
+          <span style="display:flex;align-items:center;gap:6px;min-width:0">
+            <span class="lang-dot" style="background:${col};flex-shrink:0"></span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(lang)}</span>
+          </span>
+          <strong class="mono" style="font-size:12px">${cnt}</strong>
+        </div>`;
+      }).join("");
+
+      // 2. Category Breakdown Bars
+      const catEntries = Object.entries(STATE.category_counts || {})
+        .filter(([, c]) => c > 0)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6);
+      const maxCat = catEntries.length ? catEntries[0][1] : 1;
+      const catBarsHtml = catEntries.map(([cat, cnt]) => {
+        const w = Math.round((cnt / maxCat) * 100);
+        return `<div class="bar-row" onclick="setCategoryFilter(${escapeJsArg(cat)})">
+          <div class="bar-row-top">
+            <span class="bar-row-label">${escapeHtml(cat)}</span>
+            <span class="mono" style="color:var(--text-muted)">${cnt} 个仓库</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${w}%"></div>
+          </div>
+        </div>`;
+      }).join("") || `<p style="color:var(--text-muted);font-size:13px">暂无分类统计</p>`;
+
+      // 3. Storage Top-5 Leaderboard
+      const topStorage = [...projs]
+        .filter(p => (p.assets_total_bytes || 0) > 0)
+        .sort((a, b) => (b.assets_total_bytes || 0) - (a.assets_total_bytes || 0))
+        .slice(0, 5);
+      const maxBytes = topStorage.length ? topStorage[0].assets_total_bytes : 1;
+      const storageHtml = topStorage.map(p => {
+        const w = Math.max(4, Math.round(((p.assets_total_bytes || 0) / maxBytes) * 100));
+        return `<div class="bar-row" onclick="openProjectDetail(${p.id})">
+          <div class="bar-row-top">
+            <span class="bar-row-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px">${escapeHtml(p.title)}</span>
+            <span class="mono" style="color:var(--success-text);font-size:12px">${escapeHtml(p.assets_human_size)} (${p.assets_count})</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${w}%;background:var(--success)"></div>
+          </div>
+        </div>`;
+      }).join("") || `<p style="color:var(--text-muted);font-size:13px">暂无二进制安装包归档</p>`;
+
+      // 4. Pinned / Featured Spotlight
+      const pinnedList = projs.filter(p => p.pinned).slice(0, 6);
+      const spotlightItems = (pinnedList.length ? pinnedList : projs.slice(0, 6)).map(p => {
+        const badge = p.kind === "personal"
+          ? `<span class="badge badge-personal">${p.is_private ? '个人·私有' : '个人'}</span>`
+          : `<span class="badge badge-gh">集锦</span>`;
+        return `<div class="spotlight-card" onclick="openProjectDetail(${p.id})">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            ${badge}
+            <span class="mono" style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(p.latest_release_tag || p.language || "")}</span>
+          </div>
+          <div style="font-weight:600;font-size:14px;line-height:1.35;color:var(--text-primary)">${escapeHtml(p.title)}</div>
+          <div style="font-size:12px;color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${escapeHtml(p.ai_summary || p.description || "")}</div>
+        </div>`;
+      }).join("");
+
+      // 5. Recent Activity Timeline
+      const timelineHtml = (STATE.logs || []).slice(0, 8).map(l => {
+        const cls = l.level === "error" ? "error" : (l.level === "success" ? "success" : "");
+        return `<div class="timeline-item">
+          <span class="tl-dot ${cls}"></span>
+          <div style="min-width:0">
+            <div style="font-weight:600;color:var(--text-primary)">${escapeHtml(l.project_title || "系统")} <span class="mono" style="font-weight:400;font-size:11px;color:var(--text-muted)">${escapeHtml((l.created_at || "").slice(5, 16))}</span></div>
+            <div style="color:var(--text-secondary);word-break:break-word">${escapeHtml(l.message)}</div>
+          </div>
+        </div>`;
+      }).join("") || `<p style="color:var(--text-muted);font-size:13px">暂无最近同步记录</p>`;
+
+      // Cloud Sync & Rate-Limit Pod HTML
+      const rl = STATE.rate_limit || { limit: 5000, remaining: 5000, reset_time: "" };
+      const rules = STATE.sync_rules || {};
+      const rlPct = rl.limit > 0 ? Math.max(2, Math.round((rl.remaining / rl.limit) * 100)) : 100;
+      const rlColor = rlPct < 15 ? "var(--danger)" : (rlPct < 35 ? "var(--warning)" : "var(--success)");
+      const ruleSummary = `${rules.max_concurrent_syncs || 1} 并发 · 冷却 ${rules.repo_cooldown_seconds ?? 8}s · 单轮上限 ${rules.max_repos_per_cycle || '不限'} 库${rules.smart_skip_unchanged !== false ? ' · 智能秒跳' : ''}`;
+
+      const ghCardContent = acc.connected
+        ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+             <div style="display:flex;align-items:center;gap:10px">
+               ${acc.avatar ? `<img src="${escapeHtml(acc.avatar)}" style="width:38px;height:38px;border-radius:50%;border:2px solid var(--success)" alt="" />` : ""}
+               <div>
+                 <div style="font-size:14.5px;font-weight:700">${escapeHtml(acc.name || acc.login)} <span class="mono" style="font-size:12px;color:var(--success-text)">@${escapeHtml(acc.login)}</span></div>
+                 <div style="font-size:11.5px;color:var(--text-muted)">互通仓库 <strong class="mono">${st.personal_cloud_linked || 0}/${personalCnt}</strong> · ${rules.sync_paused ? '<span style="color:var(--warning-text)">队列已暂停</span>' : '双向同步正常'}</div>
+               </div>
+             </div>
+             <button class="btn btn-sm" onclick="openSettingsModal()">防限速规则</button>
+           </div>
+           <div style="padding:8px 11px;border-radius:var(--radius-sm);background:var(--bg-subtle);margin-bottom:10px">
+             <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px">
+               <span>GitHub API 剩余额度</span>
+               <span class="mono" style="font-weight:600">${rl.remaining} / ${rl.limit}${rl.reset_time ? ` (${rl.reset_time} 重置)` : ""}</span>
+             </div>
+             <div class="progress-track"><div class="progress-fill" style="width:${rlPct}%;background:${rlColor}"></div></div>
+             <div style="font-size:11px;color:var(--text-muted);margin-top:5px">当前节流：${escapeHtml(ruleSummary)} · ${rules.gh_sanitize_enabled !== false ? '<span style="color:var(--success-text)">上传自动脱敏已开启</span>' : '未开启脱敏'}</div>
+           </div>
+           <div style="display:flex;gap:8px;flex-wrap:wrap">
+             <button class="btn btn-sm btn-primary" onclick="triggerReconcileNow()">温和双向对齐</button>
+             <button class="btn btn-sm" onclick="openSettingsModal(3)">隐私脱敏规则</button>
+             <button class="btn btn-sm" onclick="openGhAccountModal()">账号与清单</button>
+           </div>`
+        : `<div style="font-size:15px;font-weight:700;margin-bottom:6px">尚未绑定个人 GitHub 账号</div>
+           <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px">绑定后支持按普通账号防限速策略温和拉取/双向备份个人仓库与 Release 附件。</p>
+           <div style="display:flex;gap:8px;flex-wrap:wrap">
+             <button class="btn btn-primary btn-sm" onclick="openGhAccountModal()">绑定 GitHub Token</button>
+             <button class="btn btn-sm" onclick="openSettingsModal()">配置同步规则</button>
+           </div>`;
+
+      document.getElementById("dashboardView").innerHTML = `
+        <!-- Row 1: Welcome Quick-Capture + Cloud Sync Pod -->
+        <div class="dash-hero-row">
+          <div class="surface-box">
+            <h1 class="dash-welcome-title">GitVault 个人代码资产与好项目控制台</h1>
+            <p class="dash-welcome-sub">发现值得珍藏的 GitHub 项目？直接在下方粘贴链接即可自动镜像全部分支、Tag、无限制 Release 安装包并生成 AI 记忆摘要。</p>
+            <form class="dash-quick-form" onsubmit="submitDashQuickAdd(event)">
+              <input id="dashQuickUrl" class="control" type="text" placeholder="粘贴 GitHub 链接或 owner/repo（支持一次粘贴多个）" required aria-label="GitHub 仓库链接" />
+              <input id="dashQuickNote" class="control" type="text" placeholder="可选：写一句收藏用途备注" aria-label="收藏备注" />
+              <button id="dashQuickBtn" type="submit" class="btn btn-primary">一键拉取入库</button>
+            </form>
+          </div>
+          <div class="surface-box" style="display:flex;flex-direction:column;justify-content:center">
+            ${ghCardContent}
+          </div>
+        </div>
+
+        <!-- Row 2: 4 KPI Bento Cards -->
+        <div class="kpi-grid-4">
+          <div class="kpi-box" onclick="setKindFilter('all')" style="cursor:pointer">
+            <div class="kpi-head"><span>总收录资产规模</span><span class="badge badge-neutral">点击查看全部</span></div>
+            <div class="kpi-num tabular">${total} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">个仓库</span></div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${personalPct}%"></div>
+              <div class="progress-fill" style="width:${100 - personalPct}%;background:var(--success)"></div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between">
+              <span>个人自研 ${personalCnt}</span><span>好项目集锦 ${starsCnt}</span>
+            </div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-head"><span>版本快照与发版记录</span></div>
+            <div class="kpi-num tabular">${st.total_tags || 0} <span style="font-size:14px;font-weight:500;color:var(--text-muted)">Tags</span> · ${st.total_releases || 0} <span style="font-size:14px;font-weight:500;color:var(--text-muted)">Rels</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+            <div style="font-size:12px;color:var(--text-muted)">全部分支与历史发版说明本地完整留存</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-head"><span>本地永久归档安装包</span><span class="badge badge-success">防删库</span></div>
+            <div class="kpi-num tabular">${escapeHtml(st.total_assets_human || "0 B")}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:100%;background:var(--success)"></div></div>
+            <div style="font-size:12px;color:var(--text-muted)">累计留存 ${st.total_assets || 0} 个 Release 二进制文件</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-head"><span>AI 记忆卡片覆盖率</span><span class="mono">${aiPct}%</span></div>
+            <div class="kpi-num tabular">${aiCovered} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">/ ${total} 已提炼</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${aiPct}%;background:var(--warning)"></div></div>
+            <div style="font-size:12px;color:var(--text-muted)">已手写个人深度备忘 ${noteCovered} 篇 · ${st.syncing_count > 0 ? `<strong style="color:var(--brand)">${st.syncing_count} 个正在同步</strong>` : '后台巡检正常'}</div>
+          </div>
+        </div>
+
+        <!-- Row 3: Visual Analytics Bento Row -->
+        <div class="dash-charts-row">
+          <div class="surface-box">
+            <div class="panel-title"><span>主要技术栈构成</span><span class="panel-sub">点击语言筛选</span></div>
+            <div class="lang-stacked-bar">${langBarSegments}</div>
+            <div class="lang-legend-grid">${langLegend}</div>
+          </div>
+
+          <div class="surface-box">
+            <div class="panel-title"><span>领域知识分布</span><span class="panel-sub">点击柱条进入分类</span></div>
+            <div class="bar-list">${catBarsHtml}</div>
+          </div>
+
+          <div class="surface-box">
+            <div class="panel-title"><span>离线附件体积 Top 5</span><span class="panel-sub">Release 制品占用</span></div>
+            <div class="bar-list">${storageHtml}</div>
+          </div>
+        </div>
+
+        <!-- Row 4: Pinned Spotlight + Activity Stream -->
+        <div class="dash-bottom-row">
+          <div class="surface-box">
+            <div class="panel-title">
+              <span>重点置顶与常看项目</span>
+              <button class="btn btn-sm btn-ghost" onclick="setKindFilter('all')">浏览全部 ${total} 个仓库 →</button>
+            </div>
+            <div class="spotlight-grid">${spotlightItems}</div>
+          </div>
+
+          <div class="surface-box">
+            <div class="panel-title">
+              <span>最近同步与归档动态</span>
+              <button class="btn btn-sm btn-ghost" onclick="openLogsModal()">完整日志</button>
+            </div>
+            <div class="timeline-list">${timelineHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function submitDashQuickAdd(e) {
+      e.preventDefault();
+      const btn = document.getElementById("dashQuickBtn");
+      const urls_text = document.getElementById("dashQuickUrl").value.trim();
+      const personal_note = document.getElementById("dashQuickNote").value.trim();
+      if (!urls_text) return;
+      btn.disabled = true;
+      btn.textContent = "入库中...";
+      try {
+        const resp = await fetch("/api/projects/github", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ urls_text, personal_note }),
+        });
+        const data = await readApiJson(resp);
+        document.getElementById("dashQuickUrl").value = "";
+        document.getElementById("dashQuickNote").value = "";
+        showToast(`已投递 ${data.added.length} 个新项目（已存在 ${data.existed.length} 个），后台开始拉取！`);
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "一键拉取入库";
+      }
+    }
+
+    /* ==================== REPOSITORY EXPLORER VIEW ==================== */
+    function renderExplorerList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+
+      const kindTitles = {
+        all: "全部仓库列表",
+        personal: "我的个人项目",
+        github_star: "GitHub 好项目集锦",
+        pinned: "重点置顶常看",
+      };
+      document.getElementById("currentSectionTitle").textContent =
+        STATE.filterCategory ? `领域分类：${STATE.filterCategory}` : (kindTitles[STATE.filterKind] || "全部仓库");
+      document.getElementById("activeFilterClear").style.display =
+        (STATE.filterCategory || STATE.filterKind !== "all" || q) ? "inline-flex" : "none";
+
+      let list = STATE.projects.filter(p => {
+        if (STATE.filterCategory && (p.category || "未分类") !== STATE.filterCategory) return false;
+        if (!STATE.filterCategory) {
+          if (STATE.filterKind === "github_star" && p.kind !== "github_star") return false;
+          if (STATE.filterKind === "personal" && p.kind !== "personal") return false;
+          if (STATE.filterKind === "pinned" && !p.pinned) return false;
+        }
+        if (q) {
+          const hay = [
+            p.title, p.description, p.ai_summary, p.personal_note,
+            p.category, p.language, p.gh_owner, p.gh_repo, ...(p.tags || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        if (sortBy === "stars") return (b.stars_count || 0) - (a.stars_count || 0);
+        if (sortBy === "releases") return (b.releases_count || 0) - (a.releases_count || 0);
+        if (sortBy === "synced") return String(b.last_synced_at || "").localeCompare(String(a.last_synced_at || ""));
+        return b.id - a.id;
+      });
+
+      document.getElementById("currentSectionCount").textContent = `${list.length} 个仓库`;
+
+      const mount = document.getElementById("projectsMount");
+      if (!list.length) {
+        mount.innerHTML = `<div class="empty-box">
+          <h3>没有找到匹配的仓库</h3>
+          <p style="font-size:13.5px;margin-bottom:14px">可以尝试重置筛选条件，或点击右上角「收录好项目」添加新的 GitHub 链接。</p>
+          <button class="btn btn-primary btn-sm" onclick="resetFilters()">查看全部仓库</button>
+        </div>`;
+        return;
+      }
+
+      if (STATE.viewMode === "list") {
+        mount.innerHTML = renderTableView(list);
+      } else {
+        mount.innerHTML = `<div class="projects-grid">${list.map(renderCard).join("")}</div>`;
+      }
+    }
+
+    function renderCard(p) {
+      const isGh = p.kind === "github_star";
+      const kindBadge = isGh
+        ? `<span class="badge badge-gh">集锦镜像</span>`
+        : `<span class="badge badge-personal">个人项目</span>`;
+
+      const privBadge = (!isGh && p.is_private)
+        ? `<span class="badge badge-warning" title="私有仓库（不对外公开）">私有</span>`
+        : "";
+
+      const syncCloudBadge = (!isGh && p.gh_sync && p.github_web_url)
+        ? `<span class="badge badge-success" title="已与个人 GitHub 云端双向互通">云端互通</span>`
+        : "";
+
+      let syncStatusBanner = "";
+      if (p.sync_status === "syncing" || p.sync_status === "queued") {
+        syncStatusBanner = `<div class="sync-pill"><span class="spinner"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(p.sync_step || "排队同步中...")}</span></div>`;
+      } else if (p.sync_status === "error") {
+        syncStatusBanner = `<div class="sync-pill error"><span>同步提示：${escapeHtml(p.last_error || "点击进入详情重试")}</span></div>`;
+      }
+
+      const summary = p.ai_summary || p.description || "正在整理项目速记说明...";
+      const noteBlock = p.personal_note
+        ? `<div class="repo-note-line" title="我的个人笔记">
+             <svg class="icon-sm" style="margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+             <span class="repo-note-text">${escapeHtml(p.personal_note)}</span>
+           </div>`
+        : "";
+
+      const allTags = p.tags || [];
+      const visibleTags = allTags.slice(0, 4);
+      const extraCount = allTags.length - visibleTags.length;
+      const chipsHtml = visibleTags.length
+        ? `<div class="chip-row">
+             ${visibleTags.map(t => `<button type="button" class="chip" onclick="filterByTag(event, ${escapeJsArg(t)})">${escapeHtml(t)}</button>`).join("")}
+             ${extraCount > 0 ? `<span class="chip">+${extraCount}</span>` : ""}
+           </div>`
+        : "";
+
+      const langColor = LANG_COLORS[p.language] || "var(--brand)";
+
+      return `<article class="repo-card" onclick="openProjectDetail(${p.id})">
+        <div class="repo-header">
+          <div class="repo-title-wrap">
+            <div class="repo-eyebrow">
+              ${kindBadge}
+              ${privBadge}
+              ${syncCloudBadge}
+              <span class="badge badge-neutral">${escapeHtml(p.category || "未分类")}</span>
+            </div>
+            <h2 class="repo-name">${escapeHtml(p.title)}</h2>
+          </div>
+          <button type="button" class="pin-toggle ${p.pinned ? 'pinned' : ''}" onclick="event.stopPropagation();togglePin(${p.id}, ${!p.pinned})" aria-label="${p.pinned ? '取消置顶' : '置顶该项目'}" title="${p.pinned ? '已置顶' : '置顶常看'}">
+            <svg class="icon" viewBox="0 0 24 24" fill="${p.pinned ? 'currentColor' : 'none'}" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+        </div>
+
+        ${syncStatusBanner}
+
+        <p class="repo-summary">${escapeHtml(summary)}</p>
+        ${noteBlock}
+        ${chipsHtml}
+
+        <div class="repo-footer">
+          <div class="repo-metrics mono">
+            ${p.language ? `<span class="metric"><span class="lang-dot" style="background:${langColor}"></span>${escapeHtml(p.language)}</span>` : ""}
+            ${isGh && p.stars_count ? `<span class="metric" title="GitHub Stars">★ ${p.stars_count}</span>` : ""}
+            <span class="metric" title="已归档 Git Tags">T:${p.tags_count || 0}</span>
+            <span class="metric" title="已归档 Releases">R:${p.releases_count || 0}</span>
+            ${p.assets_count > 0 ? `<span class="metric" style="color:var(--success-text)" title="已归档二进制附件">${escapeHtml(p.assets_human_size)}</span>` : ""}
+          </div>
+          <div class="repo-quick-links" onclick="event.stopPropagation()">
+            <a class="mini-action" href="${escapeHtml(p.gitea_web_url)}" target="_blank" aria-label="本地 Gitea 代码库" title="本地 Gitea 代码库">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </a>
+            ${p.github_web_url ? `<a class="mini-action" href="${escapeHtml(p.github_web_url)}" target="_blank" aria-label="打开 GitHub 仓库" title="打开 GitHub 页面">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.53 11.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5z"/></svg>
+            </a>` : ""}
+            <button type="button" class="mini-action" onclick="syncOne(${p.id})" aria-label="立即同步" title="立即同步更新">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderTableView(list) {
+      const rows = list.map(p => {
+        const isGh = p.kind === "github_star";
+        const typeBadge = isGh
+          ? `<span class="badge badge-gh">集锦</span>`
+          : `<span class="badge badge-personal">${p.is_private ? '个人·私有' : '个人'}</span>`;
+        const stDot = (p.sync_status === "syncing" || p.sync_status === "queued")
+          ? `<span class="badge badge-gh">同步中</span>`
+          : (p.sync_status === "error" ? `<span class="badge" style="background:var(--danger-soft);color:var(--danger-text)">异常</span>` : `<span class="badge badge-success">就绪</span>`);
+        const summary = p.personal_note || p.ai_summary || p.description || "";
+        return `<tr onclick="openProjectDetail(${p.id})">
+          <td style="min-width:210px">
+            <div style="font-weight:600;color:var(--text-primary)">${p.pinned ? "★ " : ""}${escapeHtml(p.title)}</div>
+            <div style="font-size:12px;color:var(--text-muted);max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(summary)}</div>
+          </td>
+          <td>${typeBadge}</td>
+          <td><span class="badge badge-neutral">${escapeHtml(p.category || "未分类")}</span></td>
+          <td class="mono" style="font-size:12.5px">${escapeHtml(p.language || "-")}</td>
+          <td class="mono" style="font-size:12.5px">${p.tags_count || 0} / ${p.releases_count || 0}</td>
+          <td class="mono" style="font-size:12.5px">${p.assets_count > 0 ? escapeHtml(p.assets_human_size) : "-"}</td>
+          <td>${stDot}</td>
+          <td onclick="event.stopPropagation()" style="white-space:nowrap">
+            <a class="btn btn-sm" href="${escapeHtml(p.gitea_web_url)}" target="_blank" style="text-decoration:none">本地库</a>
+            ${p.github_web_url ? `<a class="btn btn-sm" href="${escapeHtml(p.github_web_url)}" target="_blank" style="text-decoration:none">GitHub</a>` : ""}
+          </td>
+        </tr>`;
+      }).join("");
+
+      return `<div class="projects-table-wrap">
+        <table class="repo-table">
+          <thead>
+            <tr>
+              <th>项目名称与速记</th>
+              <th>类型</th>
+              <th>分类</th>
+              <th>语言</th>
+              <th>Tag / Rel</th>
+              <th>归档附件</th>
+              <th>状态</th>
+              <th>快捷入口</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    }
+
+    /* ==================== Drawer & Modals Logic ==================== */
+    async function openProjectDetail(id) {
+      document.getElementById("drawerScrim").classList.add("open");
+      document.getElementById("detailDrawer").classList.add("open");
+
+      const body = document.getElementById("drawerBody");
+      body.innerHTML = `<div style="padding:28px 0;color:var(--text-muted);font-size:13.5px">正在读取仓库归档记录与附件列表...</div>`;
+
+      let data;
+      try {
+        const resp = await fetch(`/api/projects/${id}/detail`);
+        data = await readApiJson(resp);
+      } catch (err) {
+        body.innerHTML = `<div style="padding:24px;color:var(--danger-text)">加载失败：${escapeHtml(err.message)}</div>`;
+        return;
+      }
+      const p = data.project;
+
+      document.getElementById("drawerTitle").textContent = p.title;
+      document.getElementById("drawerBadges").innerHTML = `
+        <span class="badge ${p.kind === 'github_star' ? 'badge-gh' : 'badge-personal'}">${p.kind === 'github_star' ? 'GitHub 集锦镜像' : '我的个人项目'}</span>
+        ${p.is_private ? `<span class="badge badge-warning">私有仓库</span>` : ""}
+        ${p.latest_release_tag ? `<span class="badge badge-success mono">${escapeHtml(p.latest_release_tag)}</span>` : ""}
+      `;
+
+      const catOptions = STATE.categories.map(c =>
+        `<option value="${escapeHtml(c)}" ${p.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`
+      ).join("");
+
+      const relsHtml = (data.releases || []).length
+        ? data.releases.map(r => {
+            const assetsHtml = (r.assets || []).map(a =>
+              `<a class="asset-dl mono" href="${escapeHtml(a.download_url)}" target="_blank">
+                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                 ${escapeHtml(a.name)} <span style="color:var(--text-muted)">(${escapeHtml(a.size_human)})</span>
+               </a>`
+            ).join("");
+            return `<div class="release-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                <strong style="font-size:13.5px">${escapeHtml(r.name)} <span class="mono" style="color:var(--brand)">(${escapeHtml(r.tag_name)})</span></strong>
+                <span class="mono" style="font-size:11.5px;color:var(--text-muted)">${escapeHtml((r.published_at || "").slice(0, 10))}</span>
+              </div>
+              ${assetsHtml ? `<div>${assetsHtml}</div>` : `<div style="font-size:12px;color:var(--text-muted)">源码归档包可前往本地 Gitea Releases 页面下载</div>`}
+            </div>`;
+          }).join("")
+        : `<p style="font-size:13px;color:var(--text-muted)">暂无 Release 版本记录</p>`;
+
+      const tagsHtml = (data.tags || []).length
+        ? `<div class="chip-row">${data.tags.map(t => `<span class="chip mono">${escapeHtml(t.name)}</span>`).join("")}</div>`
+        : `<p style="font-size:13px;color:var(--text-muted)">暂无 Git Tag</p>`;
+
+      const ghSyncSwitch = p.kind === "personal"
+        ? `<label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
+             <input type="checkbox" id="editGhSync" ${p.gh_sync ? 'checked' : ''} /> 参与个人 GitHub 云端双向同步
+           </label>
+           <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
+             <input type="checkbox" id="editIsPrivate" ${p.is_private ? 'checked' : ''} /> 设为私有仓库（取消勾选即同步改为公开 Public）
+           </label>`
+        : "";
+
+      body.innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+          <a class="btn btn-primary btn-sm" href="${escapeHtml(p.gitea_web_url)}" target="_blank" style="text-decoration:none">浏览本地源码 (Gitea)</a>
+          <a class="btn btn-sm" href="${escapeHtml(p.gitea_releases_url)}" target="_blank" style="text-decoration:none">Releases 仓库 (${p.releases_count})</a>
+          ${p.github_web_url ? `<a class="btn btn-sm" href="${escapeHtml(p.github_web_url)}" target="_blank" style="text-decoration:none">GitHub ↗</a>` : ""}
+          <button class="btn btn-sm" onclick="copyText('git clone ${escapeHtml(p.clone_http_url)}')">复制 Clone 命令</button>
+          <button class="btn btn-sm" onclick="syncOne(${p.id}, true)">重生成 AI 摘要</button>
+          ${p.kind === "personal" && p.gh_sync ? `<button class="btn btn-sm" onclick="resanitizeOneToGh(${p.id})" title="清洗远端历史提交并重新推送脱敏快照至 GitHub">脱敏重推 GitHub</button>` : ""}
+        </div>
+
+        ${p.local_path ? `<div class="mono" style="font-size:12px;color:var(--text-muted);background:var(--bg-subtle);padding:8px 10px;border-radius:var(--radius-sm);margin-bottom:16px">本机关联路径：${escapeHtml(p.local_path)}</div>` : ""}
+
+        <form onsubmit="saveProjectEdits(event, ${p.id}, '${p.kind}')" style="background:var(--bg-subtle);padding:16px;border-radius:var(--radius-md);border:var(--border-width) solid var(--border-subtle);margin-bottom:22px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="field">
+              <label>所属领域分类</label>
+              <select id="editCat" class="control">${catOptions}</select>
+            </div>
+            <div class="field">
+              <label>标签（逗号分隔）</label>
+              <input id="editTags" class="control" value="${escapeHtml((p.tags || []).join(', '))}" />
+            </div>
+          </div>
+          <div class="field">
+            <label>AI 记忆摘要（支持自定义修改）</label>
+            <textarea id="editAiSummary" class="control" rows="3">${escapeHtml(p.ai_summary || "")}</textarea>
+          </div>
+          <div class="field">
+            <label>我的个人记忆笔记（记录使用心得 / 部署位置 / 为什么收藏）</label>
+            <textarea id="editNote" class="control" rows="3" placeholder="随时记录，支持主搜索框秒级检索...">${escapeHtml(p.personal_note || "")}</textarea>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
+              <input type="checkbox" id="editAutoSync" ${p.auto_sync ? 'checked' : ''} /> 开启后台定时自动同步更新
+            </label>
+            ${ghSyncSwitch}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <button type="submit" class="btn btn-primary btn-sm">保存修改</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteProject(${p.id}, ${escapeJsArg(p.title)})">移除本地归档</button>
+          </div>
+        </form>
+
+        <h3 style="font-size:14px;font-weight:600;margin-bottom:10px">本地已归档 Releases 与安装包附件 (${(data.releases || []).length})</h3>
+        <div style="margin-bottom:22px">${relsHtml}</div>
+
+        <h3 style="font-size:14px;font-weight:600;margin-bottom:10px">已同步 Git Tags (${p.tags_count})</h3>
+        <div>${tagsHtml}</div>
+      `;
+    }
+
+    function closeDetailDrawer() {
+      document.getElementById("drawerScrim").classList.remove("open");
+      document.getElementById("detailDrawer").classList.remove("open");
+    }
+
+    async function saveProjectEdits(e, id, kind) {
+      e.preventDefault();
+      const payload = {
+        category: document.getElementById("editCat").value,
+        tags: document.getElementById("editTags").value.split(/[,，]/).map(s => s.trim()).filter(Boolean),
+        ai_summary: document.getElementById("editAiSummary").value,
+        personal_note: document.getElementById("editNote").value,
+        auto_sync: document.getElementById("editAutoSync").checked,
+      };
+      if (kind === "personal" && document.getElementById("editGhSync")) {
+        payload.gh_sync = document.getElementById("editGhSync").checked;
+      }
+      if (kind === "personal" && document.getElementById("editIsPrivate")) {
+        payload.is_private = document.getElementById("editIsPrivate").checked;
+      }
+      try {
+        const resp = await fetch(`/api/projects/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        await readApiJson(resp);
+        showToast("已保存笔记与项目配置");
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function deleteProject(id, title) {
+      if (!confirm(`确定要从本地集锦及本地 Gitea 中移除「${title}」吗？（不会删除你在 GitHub 云端上的仓库）`)) return;
+      try {
+        const resp = await fetch(`/api/projects/${id}?delete_gitea_repo=true`, { method: "DELETE" });
+        await readApiJson(resp);
+        closeDetailDrawer();
+        showToast("已移除本地归档");
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function openGhAccountModal() {
+      toggleMobileSidebar(false);
+      const acc = STATE.gh_account || {};
+      const cardEl = document.getElementById("ghConnectedCard");
+
+      if (acc.connected) {
+        cardEl.style.display = "block";
+        cardEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:var(--radius-md);border:var(--border-width) solid var(--border-subtle);background:var(--bg-subtle);flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:12px">
+            ${acc.avatar ? `<img src="${escapeHtml(acc.avatar)}" style="width:40px;height:40px;border-radius:50%" alt="" />` : ""}
+            <div>
+              <div style="font-weight:600;font-size:14.5px">${escapeHtml(acc.name || acc.login)} <span class="mono" style="color:var(--success-text)">@${escapeHtml(acc.login)}</span></div>
+              <div style="font-size:12px;color:var(--text-muted)">绑定时间：${escapeHtml(acc.connected_at || "")}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <a href="https://github.com/${escapeHtml(acc.login)}?tab=repositories" target="_blank" class="btn btn-sm" style="text-decoration:none">打开我的 GitHub ↗</a>
+            <button type="button" class="btn btn-sm btn-danger" onclick="disconnectGhAccount()">解绑账号</button>
+          </div>
+        </div>`;
+      } else {
+        cardEl.style.display = "none";
+      }
+
+      document.getElementById("ghAccTokenInput").value = "";
+      document.getElementById("ghAccBidir").checked = acc.gh_bidir_enabled !== false;
+      document.getElementById("ghAccPullOwn").checked = acc.gh_pull_own_repos !== false;
+      document.getElementById("ghAccPushLocal").checked = acc.gh_push_local_repos !== false;
+      document.getElementById("ghAccSyncRels").checked = acc.gh_sync_releases !== false;
+      document.getElementById("ghAccForks").checked = !!acc.gh_include_forks;
+
+      renderPersonalSyncTable();
+      openModal("ghAccountModal");
+    }
+
+    function renderPersonalSyncTable() {
+      const tbody = document.getElementById("personalSyncTableBody");
+      const personals = STATE.projects.filter(p => p.kind === "personal");
+      if (!personals.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--text-muted);text-align:center;padding:20px">暂无个人项目，填入 Token 后将自动从你的 GitHub 拉取</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = personals.map(p => {
+        const vis = p.is_private ? `<span class="badge badge-warning">私有</span>` : `<span class="badge badge-neutral">公开</span>`;
+        let cloudState = `<span style="color:var(--text-muted)">仅本地保留</span>`;
+        if (p.gh_sync) {
+          if (p.github_web_url) {
+            cloudState = `<a href="${escapeHtml(p.github_web_url)}" target="_blank" class="mono" style="font-size:12.5px;color:var(--success-text)">${escapeHtml(p.gh_owner)}/${escapeHtml(p.gh_repo)}</a>`;
+          } else if (STATE.gh_account.connected) {
+            cloudState = `<span style="color:var(--brand)">排队建仓同步中</span>`;
+          } else {
+            cloudState = `<span style="color:var(--text-muted)">待绑定 Token</span>`;
+          }
+        }
+        return `<tr style="cursor:default">
+          <td><strong>${escapeHtml(p.title)}</strong></td>
+          <td>${vis}</td>
+          <td><a class="mono" style="font-size:12.5px" href="${escapeHtml(p.gitea_web_url)}" target="_blank">${escapeHtml(p.gitea_owner)}/${escapeHtml(p.gitea_repo)}</a></td>
+          <td>${cloudState}</td>
+          <td><input type="checkbox" ${p.gh_sync ? "checked" : ""} onchange="togglePersonalGhSync(${p.id}, this.checked)" aria-label="参与云端同步" /></td>
+          <td style="white-space:nowrap">
+            <button class="btn btn-sm" onclick="syncOne(${p.id})">同步</button>
+            ${p.gh_sync ? `<button class="btn btn-sm" onclick="resanitizeOneToGh(${p.id})" title="脱敏清理并覆盖推送至 GitHub">脱敏重推</button>` : ""}
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function togglePersonalGhSync(id, enabled) {
+      try {
+        const resp = await fetch(`/api/projects/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ gh_sync: enabled }),
+        });
+        await readApiJson(resp);
+        showToast(enabled ? "已开启云端双向同步" : "已设为仅本地保留");
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function submitConnectGhAccount(e) {
+      e.preventDefault();
+      const btn = document.getElementById("ghConnectSubmitBtn");
+      const payload = {
+        token: document.getElementById("ghAccTokenInput").value.trim(),
+        gh_bidir_enabled: document.getElementById("ghAccBidir").checked,
+        gh_pull_own_repos: document.getElementById("ghAccPullOwn").checked,
+        gh_push_local_repos: document.getElementById("ghAccPushLocal").checked,
+        gh_sync_releases: document.getElementById("ghAccSyncRels").checked,
+        gh_include_forks: document.getElementById("ghAccForks").checked,
+        trigger_sync_now: true,
+      };
+      btn.disabled = true;
+      btn.textContent = "验证中...";
+      try {
+        const resp = await fetch("/api/github/account/connect", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await readApiJson(resp);
+        showToast(`已绑定 GitHub @${data.login}，后台开始双向同步`);
+        await fetchOverview();
+        openGhAccountModal();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "保存并立即启动双向同步";
+      }
+    }
+
+    async function disconnectGhAccount() {
+      if (!confirm("确定断开个人 GitHub 绑定吗？（本地已归档数据完整保留）")) return;
+      try {
+        const resp = await fetch("/api/github/account/disconnect", { method: "POST" });
+        await readApiJson(resp);
+        showToast("已解绑个人 GitHub 账号");
+        await fetchOverview();
+        openGhAccountModal();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function triggerReconcileNow() {
+      try {
+        const resp = await fetch("/api/github/account/reconcile", { method: "POST" });
+        const data = await readApiJson(resp);
+        showToast(`扫描完成：新发现 ${data.discovered_from_github} 个仓库，已排队 ${data.queued_personal} 个个人项目`);
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function submitQuickAdd(e) {
+      e.preventDefault();
+      const btn = document.getElementById("quickSubmitBtn");
+      const urls_text = document.getElementById("quickUrlInput").value.trim();
+      const personal_note = document.getElementById("quickNoteInput").value.trim();
+      const category = document.getElementById("quickCatSelect").value;
+      if (!urls_text) return;
+
+      btn.disabled = true;
+      btn.textContent = "投递中...";
+      try {
+        const resp = await fetch("/api/projects/github", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ urls_text, personal_note, category }),
+        });
+        const data = await readApiJson(resp);
+        document.getElementById("quickUrlInput").value = "";
+        document.getElementById("quickNoteInput").value = "";
+        toggleCapturePanel(false);
+        showToast(`已加入 ${data.added.length} 个新仓库到同步队列（已存在 ${data.existed.length} 个）`);
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "立即归档";
+      }
+    }
+
+    async function togglePin(id, pinned) {
+      try {
+        const resp = await fetch(`/api/projects/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pinned }),
+        });
+        await readApiJson(resp);
+        fetchOverview();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function syncOne(id, forceAi = false) {
+      try {
+        const resp = await fetch(`/api/projects/${id}/sync?force_ai=${forceAi}`, { method: "POST" });
+        const d = await readApiJson(resp);
+        showToast(d.already_running ? "该项目已在同步队列中" : "已加入同步队列");
+        fetchOverview();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function resanitizeOneToGh(id) {
+      try {
+        const resp = await fetch(`/api/projects/${id}/resanitize-github`, { method: "POST" });
+        const d = await readApiJson(resp);
+        showToast(d.already_running ? "该项目正在执行同步" : "已启动全量脱敏清理并重推至 GitHub");
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function syncAllProjects() {
+      try {
+        const resp = await fetch("/api/projects/sync-all?respect_batch=true", { method: "POST" });
+        const d = await readApiJson(resp);
+        const extra = d.batch_capped ? `（已按单轮防限速上限分批排入最久未更新的 ${d.queued_count}/${d.total_eligible} 个项目）` : "";
+        showToast(`已温和排入 ${d.queued_count} 个项目巡检同步${extra}`);
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function openPersonalModal() {
+      toggleMobileSidebar(false);
+      updatePsCommand();
+      openModal("personalModal");
+    }
+
+    function switchPersonalTab(n) {
+      document.getElementById("personalTab1").style.display = n === 1 ? "block" : "none";
+      document.getElementById("personalTab2").style.display = n === 2 ? "block" : "none";
+      document.getElementById("pTabBtn1").classList.toggle("active", n === 1);
+      document.getElementById("pTabBtn2").classList.toggle("active", n === 2);
+    }
+
+    function updatePsCommand() {
+      const ws = document.getElementById("wsPathInput").value.trim() || "D:\\Projects";
+      const mins = document.getElementById("wsIntervalInput").value || "30";
+      const url = `${STATE.portal_public_url}/api/client/install_windows_sync.ps1?workspace=${encodeURIComponent(ws)}&interval_min=${encodeURIComponent(mins)}`;
+      document.getElementById("dlPsLink").href = url;
+      document.getElementById("psOneLiner").textContent = `irm "${url}" | iex`;
+    }
+
+    async function submitCreatePersonal(e) {
+      e.preventDefault();
+      const repo_name = document.getElementById("newPersonalRepo").value.trim();
+      const title = document.getElementById("newPersonalTitle").value.trim();
+      const description = document.getElementById("newPersonalDesc").value.trim();
+      const personal_note = document.getElementById("newPersonalNote").value.trim();
+      const is_priv = document.getElementById("newPersonalPrivate").checked;
+      const gh_sync = document.getElementById("newPersonalGhSync").checked;
+      try {
+        const resp = await fetch("/api/personal/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ repo_name, title, description, personal_note, private: is_priv, gh_sync }),
+        });
+        const data = await readApiJson(resp);
+        const guide = document.getElementById("createdPersonalGuide");
+        guide.style.display = "block";
+        guide.innerHTML = `<pre class="code-pre">git remote add gitvault ${escapeHtml(data.clone_http_url)}
+git push -u gitvault --all
+git push gitvault --tags</pre>`;
+        showToast("个人仓库已创建");
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function openBatchModal() {
+      toggleMobileSidebar(false);
+      const bm = `javascript:(function(){window.open('${STATE.portal_public_url}/?quick_add='+encodeURIComponent(location.href),'_blank');})();`;
+      document.getElementById("bookmarkletBtn").href = bm;
+      openModal("batchModal");
+    }
+
+    async function submitImportStars(e) {
+      e.preventDefault();
+      const btn = document.getElementById("importStarsBtn");
+      const github_username = document.getElementById("starUsernameInput").value.trim();
+      const limit = parseInt(document.getElementById("starLimitInput").value || "20", 10);
+      btn.disabled = true;
+      btn.textContent = "导入中...";
+      try {
+        const resp = await fetch("/api/github/import-stars", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ github_username, limit }),
+        });
+        const data = await readApiJson(resp);
+        showToast(`已导入 ${data.added.length} 个新 Star 仓库（已存在 ${data.existed.length} 个）`);
+        closeModal("batchModal");
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "导入 Stars";
+      }
+    }
+
+    async function submitBatchUrls(e) {
+      e.preventDefault();
+      const urls_text = document.getElementById("batchUrlsTextarea").value.trim();
+      if (!urls_text) return;
+      try {
+        const resp = await fetch("/api/projects/github", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ urls_text }),
+        });
+        const data = await readApiJson(resp);
+        document.getElementById("batchUrlsTextarea").value = "";
+        closeModal("batchModal");
+        showToast(`已批量加入 ${data.added.length} 个新仓库（已存在 ${data.existed.length} 个）`);
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function switchSettingsTab(n) {
+      document.getElementById("settingsTab1").style.display = n === 1 ? "block" : "none";
+      document.getElementById("settingsTab2").style.display = n === 2 ? "block" : "none";
+      document.getElementById("settingsTab3").style.display = n === 3 ? "block" : "none";
+      document.getElementById("sTabBtn1").classList.toggle("active", n === 1);
+      document.getElementById("sTabBtn2").classList.toggle("active", n === 2);
+      document.getElementById("sTabBtn3").classList.toggle("active", n === 3);
+    }
+
+    function renderRateLimitBarInModal() {
+      const rlEl = document.getElementById("rlRemainingText");
+      if (!rlEl) return;
+      const rl = STATE.rate_limit || { limit: 5000, remaining: 5000, reset_time: "" };
+      const st = STATE.stats || {};
+      const paused = !!(STATE.sync_rules && STATE.sync_rules.sync_paused);
+
+      rlEl.textContent = `${rl.remaining} / ${rl.limit}${rl.reset_time ? ` (${rl.reset_time} 整点重置)` : ""}`;
+      const pct = rl.limit > 0 ? Math.max(2, Math.round((rl.remaining / rl.limit) * 100)) : 100;
+      const bar = document.getElementById("rlProgressBar");
+      bar.style.width = `${pct}%`;
+      bar.style.background = pct < 15 ? "var(--danger)" : (pct < 35 ? "var(--warning)" : "var(--success)");
+
+      document.getElementById("modalQueueCnt").textContent = st.queued_count || 0;
+      const pBtn = document.getElementById("pauseQueueBtn");
+      pBtn.textContent = paused ? "恢复同步队列" : "暂停同步队列";
+      pBtn.classList.toggle("btn-primary", paused);
+    }
+
+    async function refreshRateLimitNow() {
+      try {
+        const resp = await fetch("/api/github/rate-limit");
+        STATE.rate_limit = await readApiJson(resp);
+        renderRateLimitBarInModal();
+        renderWorkspace();
+        showToast(`配额已刷新：剩余 ${STATE.rate_limit.remaining} / ${STATE.rate_limit.limit}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function toggleQueuePause() {
+      try {
+        const nextPaused = !(STATE.sync_rules && STATE.sync_rules.sync_paused);
+        const resp = await fetch("/api/sync/pause", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ paused: nextPaused }),
+        });
+        await readApiJson(resp);
+        showToast(nextPaused ? "已暂停后台同步队列" : "已恢复后台同步队列");
+        await fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function clearSyncQueue() {
+      try {
+        const resp = await fetch("/api/sync/clear-queue", { method: "POST" });
+        const d = await readApiJson(resp);
+        showToast(`已清空等待队列（移除 ${d.cleared} 个待执行任务）`);
+        await fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function populateSettingsForm(cfg) {
+      document.getElementById("cfgMaxConc").value = cfg.max_concurrent_syncs ?? 1;
+      document.getElementById("cfgCooldownSec").value = cfg.repo_cooldown_seconds ?? 8;
+      document.getElementById("cfgApiDelayMs").value = cfg.api_delay_ms ?? 400;
+      document.getElementById("cfgAssetDelaySec").value = cfg.asset_delay_seconds ?? 2;
+      document.getElementById("cfgMaxCycle").value = cfg.max_repos_per_cycle ?? 8;
+      document.getElementById("cfgMinQuota").value = cfg.min_remaining_quota ?? 300;
+      document.getElementById("cfgSyncHours").value = cfg.sync_interval_hours ?? 6;
+      document.getElementById("cfgStarsSyncHours").value = cfg.stars_sync_interval_hours ?? 24;
+      document.getElementById("cfgSmartSkip").checked = cfg.smart_skip_unchanged !== false;
+      document.getElementById("cfgQuietEnabled").checked = !!cfg.quiet_hours_enabled;
+      document.getElementById("cfgQuietStart").value = cfg.quiet_hours_start ?? 9;
+      document.getElementById("cfgQuietEnd").value = cfg.quiet_hours_end ?? 18;
+      document.getElementById("cfgMaxRels").value = cfg.max_releases_per_repo ?? 10;
+      document.getElementById("cfgMaxAssetMb").value = cfg.max_asset_size_mb ?? 0;
+      document.getElementById("cfgSkipPatterns").value = cfg.skip_asset_patterns ?? "";
+      document.getElementById("cfgDlAssets").checked = !!cfg.download_release_assets;
+      document.getElementById("cfgLlmEnabled").checked = !!cfg.llm_enabled;
+      document.getElementById("cfgLlmUrl").value = cfg.llm_base_url || "";
+      document.getElementById("cfgLlmModel").value = cfg.llm_model || "";
+      document.getElementById("cfgLlmKey").value = cfg.llm_api_key || "";
+      document.getElementById("cfgSanEnabled").checked = cfg.gh_sanitize_enabled !== false;
+      document.getElementById("cfgSanStripEnv").checked = cfg.gh_sanitize_strip_env_files !== false;
+      document.getElementById("cfgSanSecrets").checked = cfg.gh_sanitize_redact_secrets !== false;
+      document.getElementById("cfgSanIpsPaths").checked = cfg.gh_sanitize_redact_ips_paths !== false;
+      document.getElementById("cfgSanNoreply").checked = cfg.gh_sanitize_noreply_email !== false;
+      document.getElementById("cfgAutoEnsureRelease").checked = cfg.gh_auto_ensure_release !== false;
+      document.getElementById("cfgSanCustomWords").value = cfg.gh_sanitize_custom_words || "";
+    }
+
+    async function previewSanitizeNow() {
+      try {
+        const resp = await fetch("/api/github/sanitize-preview", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sample_text: document.getElementById("sanPreviewInput").value,
+            gh_sanitize_enabled: document.getElementById("cfgSanEnabled").checked,
+            gh_sanitize_redact_secrets: document.getElementById("cfgSanSecrets").checked,
+            gh_sanitize_redact_ips_paths: document.getElementById("cfgSanIpsPaths").checked,
+            gh_sanitize_noreply_email: document.getElementById("cfgSanNoreply").checked,
+            gh_sanitize_custom_words: document.getElementById("cfgSanCustomWords").value.trim(),
+          }),
+        });
+        const d = await readApiJson(resp);
+        const outEl = document.getElementById("sanPreviewOutput");
+        outEl.style.display = "block";
+        outEl.textContent = `[共命中并脱敏 ${d.redacted_count} 处]\n${d.sanitized_text}`;
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function applySyncPreset(presetName) {
+      try {
+        const resp = await fetch("/api/sync/apply-preset", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ preset: presetName }),
+        });
+        const cfg = await readApiJson(resp);
+        populateSettingsForm(cfg);
+        await fetchOverview();
+        const mapName = { safe: "普通账号稳妥防限速", balanced: "均衡标准模式", full: "全量深度归档模式" };
+        showToast(`已套用并生效：「${mapName[presetName] || presetName}」`);
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function openSettingsModal(defaultTab = 1) {
+      toggleMobileSidebar(false);
+      switchSettingsTab(defaultTab || 1);
+      try {
+        const resp = await fetch("/api/settings");
+        const cfg = await readApiJson(resp);
+        populateSettingsForm(cfg);
+      } catch (err) {
+        showToast(err.message);
+      }
+      renderRateLimitBarInModal();
+      openModal("settingsModal");
+      refreshRateLimitNow();
+    }
+
+    async function submitSettings(e) {
+      e.preventDefault();
+      const payload = {
+        max_concurrent_syncs: parseInt(document.getElementById("cfgMaxConc").value || "1", 10),
+        repo_cooldown_seconds: parseInt(document.getElementById("cfgCooldownSec").value || "8", 10),
+        api_delay_ms: parseInt(document.getElementById("cfgApiDelayMs").value || "400", 10),
+        asset_delay_seconds: parseInt(document.getElementById("cfgAssetDelaySec").value || "2", 10),
+        max_repos_per_cycle: parseInt(document.getElementById("cfgMaxCycle").value || "8", 10),
+        min_remaining_quota: parseInt(document.getElementById("cfgMinQuota").value || "300", 10),
+        sync_interval_hours: parseInt(document.getElementById("cfgSyncHours").value || "6", 10),
+        stars_sync_interval_hours: parseInt(document.getElementById("cfgStarsSyncHours").value || "24", 10),
+        smart_skip_unchanged: document.getElementById("cfgSmartSkip").checked,
+        quiet_hours_enabled: document.getElementById("cfgQuietEnabled").checked,
+        quiet_hours_start: parseInt(document.getElementById("cfgQuietStart").value || "9", 10),
+        quiet_hours_end: parseInt(document.getElementById("cfgQuietEnd").value || "18", 10),
+        max_releases_per_repo: parseInt(document.getElementById("cfgMaxRels").value || "0", 10),
+        max_asset_size_mb: parseInt(document.getElementById("cfgMaxAssetMb").value || "0", 10),
+        skip_asset_patterns: document.getElementById("cfgSkipPatterns").value.trim(),
+        download_release_assets: document.getElementById("cfgDlAssets").checked,
+        llm_enabled: document.getElementById("cfgLlmEnabled").checked,
+        llm_base_url: document.getElementById("cfgLlmUrl").value.trim(),
+        llm_model: document.getElementById("cfgLlmModel").value.trim(),
+        llm_api_key: document.getElementById("cfgLlmKey").value.trim(),
+        gh_sanitize_enabled: document.getElementById("cfgSanEnabled").checked,
+        gh_sanitize_strip_env_files: document.getElementById("cfgSanStripEnv").checked,
+        gh_sanitize_redact_secrets: document.getElementById("cfgSanSecrets").checked,
+        gh_sanitize_redact_ips_paths: document.getElementById("cfgSanIpsPaths").checked,
+        gh_sanitize_noreply_email: document.getElementById("cfgSanNoreply").checked,
+        gh_auto_ensure_release: document.getElementById("cfgAutoEnsureRelease").checked,
+        gh_sanitize_custom_words: document.getElementById("cfgSanCustomWords").value.trim(),
+      };
+      try {
+        const resp = await fetch("/api/settings", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        await readApiJson(resp);
+        closeModal("settingsModal");
+        showToast("同步规则与防限速设定已保存生效");
+        fetchOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function openLogsModal() {
+      toggleMobileSidebar(false);
+      const box = document.getElementById("logsContainer");
+      if (!STATE.logs.length) {
+        box.innerHTML = `<p style="color:var(--text-muted)">暂无活动记录</p>`;
+      } else {
+        box.innerHTML = STATE.logs.map(l => {
+          const badgeCls = l.level === "error" ? "color:var(--danger-text)" : (l.level === "success" ? "color:var(--success-text)" : "color:var(--text-secondary)");
+          return `<div style="padding:9px 4px;border-bottom:1px solid var(--border-subtle);font-size:13px;${badgeCls}">
+            <span class="mono" style="color:var(--text-muted);font-size:12px;margin-right:8px">${escapeHtml(l.created_at)}</span>
+            <strong style="color:var(--text-primary)">${escapeHtml(l.project_title || "系统")}</strong>：${escapeHtml(l.message)}
+          </div>`;
+        }).join("");
+      }
+      openModal("logsModal");
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      } else if (e.key === "Escape") {
+        closeDetailDrawer();
+        document.getElementById("stylePopover").classList.remove("open");
+        document.querySelectorAll(".modal-wrap.open").forEach(el => el.classList.remove("open"));
+        toggleMobileSidebar(false);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyStylePreset(STATE.styleId);
+      setViewMode(STATE.viewMode);
+      const params = new URLSearchParams(window.location.search);
+      const qa = params.get("quick_add");
+      if (qa) {
+        toggleCapturePanel(true);
+        document.getElementById("quickUrlInput").value = qa;
+        document.getElementById("quickNoteInput").focus();
+        window.history.replaceState({}, "", "/");
+      }
+      fetchOverview();
+    });
+  </script>
+</body>
+</html>
